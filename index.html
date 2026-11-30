@@ -1,0 +1,1679 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>電気エネルギーと節電・クールチョイス - 中学校 技術科Web教材</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome アイコン -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap');
+
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+            user-select: none;
+            -webkit-user-select: none;
+            overflow-x: hidden;
+            line-height: 1.7;
+            touch-action: manipulation;
+        }
+
+        /* ふりがな（ルビ） */
+        ruby rt {
+            font-size: 0.65em;
+            color: #2563eb;
+            font-weight: 700;
+        }
+
+        /* カスタムスクロールバー */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #2563eb; }
+
+        /* スライド遷移 */
+        .slide-container { transition: opacity 0.25s ease-in-out, transform 0.25s ease-in-out; }
+        .slide-active { opacity: 1; transform: translateY(0); }
+
+        /* インタラクティブカード */
+        .card-interactive { transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); touch-action: manipulation; }
+        .card-interactive:hover { transform: translateY(-2px); box-shadow: 0 10px 20px -4px rgba(37, 99, 235, 0.16); }
+        .card-interactive:active { transform: scale(0.98); }
+
+        /* SVGアニメーション */
+        @keyframes pulse-glow {
+            0%, 100% { opacity: 0.45; transform: scale(0.95); }
+            50% { opacity: 1; transform: scale(1.08); }
+        }
+        .animate-glow { transform-origin: center; animation: pulse-glow 2s infinite ease-in-out; }
+
+        @keyframes float-slow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        .animate-float { animation: float-slow 3s infinite ease-in-out; }
+
+        @keyframes flow-dash {
+            to { stroke-dashoffset: -24; }
+        }
+        .animate-flow {
+            stroke-dasharray: 8 4;
+            animation: flow-dash 0.8s linear infinite;
+        }
+
+        @keyframes flow-ac {
+            0%, 100% { stroke-dashoffset: 0; }
+            50% { stroke-dashoffset: -18; }
+        }
+        .animate-flow-ac {
+            stroke-dasharray: 6 6;
+            animation: flow-ac 0.7s ease-in-out infinite;
+        }
+
+        @keyframes spin-cw {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .spin-right { transform-origin: center; animation: spin-cw 3s linear infinite; }
+
+        @keyframes dice-shake {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            25% { transform: rotate(-15deg) scale(1.12); }
+            50% { transform: rotate(15deg) scale(1.15); }
+            75% { transform: rotate(-10deg) scale(1.1); }
+        }
+        .animate-dice { animation: dice-shake 0.35s ease-in-out infinite; }
+
+        /* Chromebook向けスライダー */
+        input[type="range"] { height: 14px; touch-action: none; }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: #2563eb;
+            cursor: pointer;
+            border: 3px solid #ffffff;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.35);
+        }
+
+        button, select, a { touch-action: manipulation; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between relative bg-slate-50 text-slate-900">
+
+    <!-- ==================== 固定ヘッダー ==================== -->
+    <header class="bg-white/95 backdrop-blur border-b border-slate-200 sticky top-0 z-40 px-4 pt-1 pb-2.5 shadow-sm">
+        <!-- 上部著作権表示（薄く配置） -->
+        <div class="max-w-7xl mx-auto flex justify-end">
+            <span class="text-[11px] tracking-wider text-slate-400/70 font-medium select-none">© t-suzuki</span>
+        </div>
+
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center space-x-3">
+                <div class="bg-emerald-600 text-white p-2.5 rounded-xl shadow-sm flex items-center justify-center">
+                    <i class="fa-solid fa-bolt text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-lg sm:text-xl md:text-2xl font-black tracking-tight text-slate-900 flex items-center gap-2">
+                        <span><ruby>電気<rt>でんき</rt></ruby>エネルギーと<ruby>節電<rt>せつでん</rt></ruby>・クールチョイス</span>
+                        <span class="text-xs bg-blue-100 text-blue-800 border border-blue-200 px-2.5 py-0.5 rounded-full font-bold hidden sm:inline-block">中学校 技術科Web教材</span>
+                    </h1>
+                </div>
+            </div>
+
+            <div class="flex items-center space-x-2 sm:space-x-3">
+                <div class="relative">
+                    <select id="slide-select" aria-label="スライド目次" class="bg-slate-100 border-2 border-slate-300 text-sm md:text-base font-bold rounded-xl px-3 py-2 text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer shadow-sm max-w-[200px] sm:max-w-none">
+                        <option value="0">1. タイトル ＆ 今日の流れ</option>
+                        <option value="1">2. 【学習目標】今日のめあて</option>
+                        <option value="2">3. 【電気の種類】直流（DC）と交流（AC）</option>
+                        <option value="3">4. 【体験比較】直流・交流波形＆変換ラボ</option>
+                        <option value="4">5. 【電源①】電池の種類（一次・二次電池）</option>
+                        <option value="5">6. 【電源②】コンセント周波数 ＆ ACアダプター</option>
+                        <option value="6">7. 【節電】なぜ節電が必要なの？</option>
+                        <option value="7">8. 【クールチョイス】賢い選択（COOL CHOICE）</option>
+                        <option value="8">9. 【体験ゲーム】クールチョイス節電すごろく</option>
+                        <option value="9">10. 【理解度チェック】確認4択クイズ</option>
+                        <option value="10">11. 【まとめ】今日の要点 ＆ エコ宣言</option>
+                    </select>
+                </div>
+
+                <button id="fullscreen-btn" title="全画面表示の切替" class="bg-slate-100 hover:bg-slate-200 active:bg-slate-300 px-3.5 py-2.5 rounded-xl border-2 border-slate-300 text-slate-700 font-bold transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-expand text-base"></i>
+                    <span class="text-xs hidden md:inline">全画面</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== メインコンテンツ領域 (全11スライド) ==================== -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 py-5 flex flex-col justify-center">
+
+        <!-- ===== Slide 1: タイトル & 今日の流れ ===== -->
+        <section id="slide-0" class="slide-container hidden">
+            <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-md space-y-6">
+                <div class="border-b border-slate-200 pb-3 flex items-center justify-between">
+                    <span class="text-blue-600 font-bold tracking-wider text-sm md:text-base">SLIDE 01 / 11</span>
+                    <span class="bg-blue-50 text-blue-700 border border-blue-200 text-xs md:text-sm px-3 py-1 rounded-full font-bold">オリエンテーション</span>
+                </div>
+
+                <div class="grid md:grid-cols-5 gap-6 items-center py-2">
+                    <div class="md:col-span-3 space-y-3 text-center md:text-left">
+                        <div class="inline-block bg-emerald-100 text-emerald-800 text-xs md:text-sm font-bold px-3.5 py-1 rounded-full">
+                            エネルギー変換の技術 ＆ 地球環境
+                        </div>
+                        <h2 class="text-3xl md:text-4xl font-black text-slate-900 tracking-tight leading-tight">
+                            <ruby>電気<rt>でんき</rt></ruby>エネルギーの仕組みと<br class="hidden sm:inline"><ruby>節電<rt>せつでん</rt></ruby>・クールチョイスを学ぼう！
+                        </h2>
+                        <p class="text-slate-700 text-base md:text-lg font-medium">
+                            私たちの暮らしに欠かせない「<ruby>直流<rt>ちょくりゅう</rt></ruby>」と「<ruby>交流<rt>こうりゅう</rt></ruby>」の違いを知り、未来の地球を守る<ruby>賢<rt>かしこ</rt></ruby>い選択（クールチョイス）をすごろくで楽しく体験しよう！
+                        </p>
+                    </div>
+
+                    <!-- 動くSVGイラスト：電池とコンセントから地球を守るイメージ -->
+                    <div class="md:col-span-2 flex justify-center">
+                        <div class="bg-gradient-to-br from-emerald-50 to-blue-50 border-2 border-emerald-200 rounded-2xl p-4 w-full max-w-xs flex flex-col items-center shadow-inner">
+                            <svg viewBox="0 0 250 165" class="w-full h-36 animate-float">
+                                <!-- 光のオーラ -->
+                                <circle cx="125" cy="82" r="46" fill="#bbf7d0" class="animate-glow"/>
+                                <!-- 左：電池（DC） -->
+                                <rect x="20" y="56" width="46" height="52" rx="8" fill="#ef4444" stroke="#991b1b" stroke-width="2.5"/>
+                                <rect x="35" y="48" width="16" height="8" rx="2" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>
+                                <text x="43" y="80" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="900">＋</text>
+                                <text x="43" y="98" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="bold">DC</text>
+                                <!-- 右：コンセント（AC） -->
+                                <rect x="184" y="56" width="46" height="52" rx="8" fill="#3b82f6" stroke="#1e3a8a" stroke-width="2.5"/>
+                                <rect x="196" y="70" width="6" height="18" rx="2" fill="#ffffff"/>
+                                <rect x="212" y="70" width="6" height="18" rx="2" fill="#ffffff"/>
+                                <text x="207" y="102" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="bold">AC</text>
+                                <!-- 中央：地球とエコの葉 -->
+                                <circle cx="125" cy="82" r="28" fill="#10b981" stroke="#047857" stroke-width="2.5"/>
+                                <path d="M112 76 Q125 62 138 76 Q125 92 112 76 Z" fill="#fef08a"/>
+                                <!-- 流れる電流ライン -->
+                                <line x1="68" y1="82" x2="95" y2="82" stroke="#eab308" stroke-width="4" class="animate-flow"/>
+                                <line x1="155" y1="82" x2="182" y2="82" stroke="#38bdf8" stroke-width="4" class="animate-flow"/>
+                            </svg>
+                            <span class="text-xs font-bold text-slate-800 bg-white px-3 py-1 rounded-full border border-slate-200 shadow-sm">
+                                ⚡ 直流・交流 ＋ 電源 ＋ 節電すごろく
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 今日の学習ロードマップ -->
+                <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 space-y-3">
+                    <h3 class="font-bold text-slate-800 text-base flex items-center gap-2">
+                        <i class="fa-solid fa-map-location-dot text-blue-600"></i> 今日の学習ステップ（全11スライド）
+                    </h3>
+                    <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-3 text-sm font-bold text-slate-700">
+                        <div class="bg-white p-3.5 rounded-xl border border-slate-200 flex items-center gap-3">
+                            <span class="bg-blue-600 text-white w-7 h-7 rounded-full flex items-center justify-center shrink-0">1</span>
+                            <span>直流（DC）と交流（AC）の違い</span>
+                        </div>
+                        <div class="bg-blue-50 border-2 border-blue-400 text-blue-950 p-3.5 rounded-xl flex items-center gap-3">
+                            <span class="bg-blue-600 text-white w-7 h-7 rounded-full flex items-center justify-center shrink-0">2</span>
+                            <span>📈 直流・交流リアルタイム波形ラボ</span>
+                        </div>
+                        <div class="bg-white p-3.5 rounded-xl border border-slate-200 flex items-center gap-3">
+                            <span class="bg-blue-600 text-white w-7 h-7 rounded-full flex items-center justify-center shrink-0">3</span>
+                            <span>電池の種類 ＆ 50Hz / 60Hz</span>
+                        </div>
+                        <div class="bg-white p-3.5 rounded-xl border border-slate-200 flex items-center gap-3">
+                            <span class="bg-blue-600 text-white w-7 h-7 rounded-full flex items-center justify-center shrink-0">4</span>
+                            <span>節電の理由 ＆ クールチョイス</span>
+                        </div>
+                        <div class="bg-amber-50 border-2 border-amber-400 text-amber-950 p-3.5 rounded-xl flex items-center gap-3">
+                            <span class="bg-amber-500 text-white w-7 h-7 rounded-full flex items-center justify-center shrink-0">5</span>
+                            <span>🎲 クールチョイス節電すごろく</span>
+                        </div>
+                        <div class="bg-emerald-600 text-white p-3.5 rounded-xl flex items-center gap-3 shadow-sm">
+                            <span class="bg-white text-emerald-800 w-7 h-7 rounded-full flex items-center justify-center shrink-0">6</span>
+                            <span>✅ 理解度4択クイズ ＆ まとめ</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Slide 2: 【学習目標】今日のめあて ===== -->
+        <section id="slide-1" class="slide-container hidden">
+            <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-md space-y-6">
+                <div class="border-b border-slate-200 pb-3 flex items-center justify-between">
+                    <span class="text-blue-600 font-bold tracking-wider text-sm md:text-base">SLIDE 02 / 11</span>
+                    <span class="bg-blue-50 text-blue-700 border border-blue-200 text-xs md:text-sm px-3 py-1 rounded-full font-bold">学習目標</span>
+                </div>
+                <h2 class="text-2xl md:text-3xl font-black text-slate-900 flex items-center gap-3">
+                    <i class="fa-solid fa-bullseye text-blue-600"></i> 今日の学習ゴール（めあて）
+                </h2>
+
+                <div class="bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-4 text-center">
+                    <p class="text-lg md:text-xl font-black text-emerald-950">
+                        🎯 【目標】<ruby>電気<rt>でんき</rt></ruby>エネルギーと<ruby>節電<rt>せつでん</rt></ruby>について学習し、電気を大切に扱えるようになろう！
+                    </p>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="bg-slate-50 p-5 rounded-2xl border-2 border-slate-200 flex items-center space-x-4">
+                        <div class="bg-blue-600 text-white font-black rounded-xl px-4 py-2.5 text-base shrink-0">目標 1</div>
+                        <div class="flex-grow">
+                            <h3 class="font-bold text-lg md:text-xl text-slate-900"><ruby>直流<rt>ちょくりゅう</rt></ruby>（DC）と<ruby>交流<rt>こうりゅう</rt></ruby>（AC）の違いと特徴がわかる</h3>
+                            <p class="text-slate-700 text-sm md:text-base mt-1">電流の向きや大きさの変化、電気をためる（<ruby>蓄電<rt>ちくでん</rt></ruby>）しやすさの違いを覚えよう。</p>
+                        </div>
+                        <div class="hidden sm:flex text-3xl text-blue-600">
+                            <i class="fa-solid fa-wave-square"></i>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-50 p-5 rounded-2xl border-2 border-slate-200 flex items-center space-x-4">
+                        <div class="bg-amber-500 text-white font-black rounded-xl px-4 py-2.5 text-base shrink-0">目標 2</div>
+                        <div class="flex-grow">
+                            <h3 class="font-bold text-lg md:text-xl text-slate-900"><ruby>電源<rt>でんげん</rt></ruby>の種類（電池・コンセント・ACアダプター）を理解できる</h3>
+                            <p class="text-slate-700 text-sm md:text-base mt-1"><ruby>一次電池<rt>いちじでんち</rt></ruby>と<ruby>二次電池<rt>にじでんち</rt></ruby>、東日本50Hzと西日本60Hzの<ruby>周波数<rt>しゅうはすう</rt></ruby>の違いを知ろう。</p>
+                        </div>
+                        <div class="hidden sm:flex text-3xl text-amber-500">
+                            <i class="fa-solid fa-plug"></i>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-50 p-5 rounded-2xl border-2 border-slate-200 flex items-center space-x-4">
+                        <div class="bg-emerald-600 text-white font-black rounded-xl px-4 py-2.5 text-base shrink-0">目標 3</div>
+                        <div class="flex-grow">
+                            <h3 class="font-bold text-lg md:text-xl text-slate-900"><ruby>節電<rt>せつでん</rt></ruby>の大切さと「クールチョイス」の行動を実践できる</h3>
+                            <p class="text-slate-700 text-sm md:text-base mt-1"><ruby>地球温暖化<rt>ちきゅうおんだんか</rt></ruby>を防ぐために、身近な生活の中でできる<ruby>賢<rt>かしこ</rt></ruby>い選択を考えよう。</p>
+                        </div>
+                        <div class="hidden sm:flex text-3xl text-emerald-600">
+                            <i class="fa-solid fa-earth-americas"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Slide 3: 【電気の種類】直流（DC）と交流（AC）の違い ===== -->
+        <section id="slide-2" class="slide-container hidden">
+            <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-md space-y-5">
+                <div class="border-b border-slate-200 pb-3 flex items-center justify-between">
+                    <span class="text-blue-600 font-bold tracking-wider text-sm md:text-base">SLIDE 03 / 11</span>
+                    <span class="bg-blue-50 text-blue-700 border border-blue-200 text-xs md:text-sm px-3 py-1 rounded-full font-bold">電気の種類</span>
+                </div>
+                <h2 class="text-2xl md:text-3xl font-black text-slate-900 flex items-center gap-2">
+                    <i class="fa-solid fa-bolt text-amber-500"></i> <ruby>直流<rt>ちょくりゅう</rt></ruby>（DC）と<ruby>交流<rt>こうりゅう</rt></ruby>（AC）の違い
+                </h2>
+
+                <div class="grid md:grid-cols-2 gap-5">
+                    <!-- 直流（DC） -->
+                    <div class="bg-rose-50/50 border-2 border-rose-300 rounded-2xl p-5 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-xl font-black text-rose-800">🔋 <ruby>直流<rt>ちょくりゅう</rt></ruby>（DC）</h3>
+                            <span class="bg-rose-600 text-white text-xs font-black px-3 py-1 rounded-full">向きと大きさが一定</span>
+                        </div>
+
+                        <!-- 動くSVG：電池と豆電球＋まっすぐなグラフ -->
+                        <svg viewBox="0 0 320 135" class="w-full h-32 bg-white rounded-xl border border-rose-200">
+                            <!-- 回路 -->
+                            <rect x="30" y="25" width="110" height="80" rx="8" fill="none" stroke="#94a3b8" stroke-width="3"/>
+                            <rect x="30" y="25" width="110" height="80" rx="8" fill="none" stroke="#e11d48" stroke-width="3.5" class="animate-flow"/>
+                            <!-- 豆電球 -->
+                            <circle cx="85" cy="25" r="14" fill="#fef08a" stroke="#ca8a04" stroke-width="2" class="animate-glow"/>
+                            <!-- 乾電池 -->
+                            <rect x="55" y="95" width="60" height="20" rx="4" fill="#ef4444" stroke="#991b1b" stroke-width="2"/>
+                            <text x="68" y="109" fill="#fff" font-size="11" font-weight="900">＋</text>
+                            <text x="102" y="109" fill="#fff" font-size="11" font-weight="900">－</text>
+
+                            <!-- 電圧-時間グラフ -->
+                            <line x1="170" y1="20" x2="170" y2="115" stroke="#475569" stroke-width="2"/>
+                            <line x1="165" y1="70" x2="305" y2="70" stroke="#475569" stroke-width="2"/>
+                            <text x="160" y="38" font-size="11" font-weight="900" fill="#e11d48">＋</text>
+                            <text x="160" y="108" font-size="11" font-weight="900" fill="#2563eb">－</text>
+                            <text x="285" y="84" font-size="10" font-weight="bold" fill="#475569">時間</text>
+                            <!-- 直線 -->
+                            <line x1="172" y1="42" x2="295" y2="42" stroke="#e11d48" stroke-width="4"/>
+                            <text x="235" y="34" text-anchor="middle" font-size="11" font-weight="900" fill="#be123c">変化しない（一定）</text>
+                        </svg>
+
+                        <ul class="bg-white p-3.5 rounded-xl border border-rose-200 text-xs md:text-sm font-bold text-slate-800 space-y-1.5">
+                            <li>✅ 時間が経っても電流の<strong>向きと大きさが変わらない</strong></li>
+                            <li>✅ <strong><ruby>蓄電<rt>ちくでん</rt></ruby>（電気をためること）ができる</strong>ため、電池として持ち運べる</li>
+                            <li>⚠️ <ruby>電圧<rt>でんあつ</rt></ruby>の変換が難しい（少しの電気しか使えない）</li>
+                        </ul>
+                    </div>
+
+                    <!-- 交流（AC） -->
+                    <div class="bg-blue-50/50 border-2 border-blue-300 rounded-2xl p-5 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-xl font-black text-blue-800">🔌 <ruby>交流<rt>こうりゅう</rt></ruby>（AC）</h3>
+                            <span class="bg-blue-600 text-white text-xs font-black px-3 py-1 rounded-full">周期的に変化する</span>
+                        </div>
+
+                        <!-- 動くSVG：コンセントと扇風機＋波打つグラフ -->
+                        <svg viewBox="0 0 320 135" class="w-full h-32 bg-white rounded-xl border border-blue-200">
+                            <!-- コンセントとコード -->
+                            <rect x="22" y="45" width="26" height="44" rx="4" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>
+                            <line x1="48" y1="67" x2="90" y2="67" stroke="#2563eb" stroke-width="4" class="animate-flow-ac"/>
+                            <!-- 扇風機 -->
+                            <circle cx="115" cy="62" r="24" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/>
+                            <g class="spin-right" style="transform-origin: 115px 62px;">
+                                <ellipse cx="115" cy="48" rx="4" ry="10" fill="#0284c7"/>
+                                <ellipse cx="127" cy="69" rx="10" ry="4" fill="#0284c7" transform="rotate(30 127 69)"/>
+                                <ellipse cx="103" cy="69" rx="10" ry="4" fill="#0284c7" transform="rotate(-30 103 69)"/>
+                            </g>
+                            <rect x="103" y="90" width="24" height="8" rx="3" fill="#0284c7"/>
+
+                            <!-- 電圧-時間グラフ -->
+                            <line x1="170" y1="20" x2="170" y2="115" stroke="#475569" stroke-width="2"/>
+                            <line x1="165" y1="70" x2="305" y2="70" stroke="#475569" stroke-width="2"/>
+                            <text x="160" y="38" font-size="11" font-weight="900" fill="#e11d48">＋</text>
+                            <text x="160" y="108" font-size="11" font-weight="900" fill="#2563eb">－</text>
+                            <text x="285" y="84" font-size="10" font-weight="bold" fill="#475569">時間</text>
+                            <!-- 正弦波 -->
+                            <path d="M170,70 Q186,25 202,70 T234,70 T266,70 T298,70" fill="none" stroke="#2563eb" stroke-width="3.5"/>
+                            <text x="235" y="34" text-anchor="middle" font-size="11" font-weight="900" fill="#1d4ed8">＋と－が周期的に変化</text>
+                        </svg>
+
+                        <ul class="bg-white p-3.5 rounded-xl border border-blue-200 text-xs md:text-sm font-bold text-slate-800 space-y-1.5">
+                            <li>✅ 電流の<strong>向きと大きさが<ruby>周期的<rt>しゅうきてき</rt></ruby>に変わる</strong></li>
+                            <li>✅ <strong><ruby>電圧<rt>でんあつ</rt></ruby>の変換が簡単</strong>（発電所から大量の電気を送れる）</li>
+                            <li>⚠️ そのままでは<ruby>蓄電<rt>ちくでん</rt></ruby>（電気をためること）に不向き</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Slide 4: 【体験比較】直流・交流リアルタイム波形＆変換ラボ ===== -->
+        <section id="slide-3" class="slide-container hidden">
+            <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-md space-y-4">
+                <div class="border-b border-slate-200 pb-3 flex items-center justify-between">
+                    <span class="text-blue-600 font-bold tracking-wider text-sm md:text-base">SLIDE 04 / 11</span>
+                    <span class="bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs md:text-sm px-3 py-1 rounded-full font-bold">体験シミュレーター</span>
+                </div>
+
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <h2 class="text-xl md:text-2xl font-black text-slate-900 flex items-center gap-2">
+                        <i class="fa-solid fa-wave-square text-blue-600"></i> <ruby>直流<rt>ちょくりゅう</rt></ruby>・<ruby>交流<rt>こうりゅう</rt></ruby> リアルタイム波形＆変換ラボ
+                    </h2>
+                    <span class="text-xs font-bold bg-blue-50 text-blue-800 px-3 py-1 rounded-lg border border-blue-200">
+                        💡 電源ボタンとスライダーで波形と電気の流れを観察しよう！
+                    </span>
+                </div>
+
+                <div class="grid md:grid-cols-12 gap-4 items-stretch">
+                    <!-- 左：電源切替＆回路アニメーション -->
+                    <div class="md:col-span-5 bg-slate-900 rounded-2xl p-4 flex flex-col justify-between border-2 border-slate-700 text-white space-y-3">
+                        <div class="text-xs font-bold text-slate-300">① 電源の種類をタップして選ぼう：</div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button type="button" onclick="setWaveMode('dc')" id="mode-dc" class="p-2.5 rounded-xl font-black text-xs bg-rose-600 text-white border-2 border-yellow-300 shadow">
+                                🔋 直流（電池）
+                            </button>
+                            <button type="button" onclick="setWaveMode('ac50')" id="mode-ac50" class="p-2.5 rounded-xl font-black text-xs bg-slate-700 text-slate-200 border-2 border-transparent">
+                                🔌 交流 50Hz（東日本）
+                            </button>
+                            <button type="button" onclick="setWaveMode('ac60')" id="mode-ac60" class="p-2.5 rounded-xl font-black text-xs bg-slate-700 text-slate-200 border-2 border-transparent">
+                                🔌 交流 60Hz（西日本）
+                            </button>
+                            <button type="button" onclick="setWaveMode('adapter')" id="mode-adapter" class="p-2.5 rounded-xl font-black text-xs bg-slate-700 text-slate-200 border-2 border-transparent">
+                                📱 ACアダプター変換
+                            </button>
+                        </div>
+
+                        <!-- 回路動作SVG -->
+                        <svg viewBox="0 0 300 115" class="w-full h-28 bg-slate-800 rounded-xl border border-slate-600">
+                            <rect x="20" y="34" width="66" height="48" rx="8" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
+                            <text id="lab-source-text" x="53" y="62" text-anchor="middle" fill="#fda4af" font-size="12" font-weight="900">乾電池(DC)</text>
+
+                            <line id="lab-wire-1" x1="86" y1="58" x2="145" y2="58" stroke="#f43f5e" stroke-width="4" class="animate-flow"/>
+
+                            <!-- 中央変換器（ACアダプター時のみ強調） -->
+                            <rect id="lab-adapter-box" x="125" y="36" width="54" height="44" rx="6" fill="#334155" stroke="#64748b" stroke-width="2"/>
+                            <text id="lab-adapter-label" x="152" y="62" text-anchor="middle" fill="#cbd5e1" font-size="10" font-weight="bold">直結</text>
+
+                            <line id="lab-wire-2" x1="179" y1="58" x2="225" y2="58" stroke="#f43f5e" stroke-width="4" class="animate-flow"/>
+
+                            <!-- 負荷（スマホ・家電） -->
+                            <rect x="225" y="30" width="56" height="56" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+                            <text id="lab-load-text" x="253" y="62" text-anchor="middle" fill="#7dd3fc" font-size="11" font-weight="900">豆電球</text>
+                        </svg>
+
+                        <div id="lab-wave-desc" class="bg-slate-800 border border-slate-600 rounded-xl p-3 text-xs text-amber-200 font-bold leading-relaxed">
+                            🔋 直流（DC）：＋から－へ常に一定の大きさで電気が流れています。
+                        </div>
+                    </div>
+
+                    <!-- 右：スライダー調整＆リアルタイムChart.js波形グラフ -->
+                    <div class="md:col-span-7 bg-slate-50 p-4 rounded-2xl border border-slate-300 flex flex-col justify-between space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs md:text-sm font-black text-slate-800">📊 電圧（V）と時間のリアルタイム波形グラフ</span>
+                            <span id="wave-badge" class="text-xs font-black bg-rose-100 text-rose-800 px-2.5 py-0.5 rounded-full">直流：一定波形</span>
+                        </div>
+
+                        <div class="h-44 bg-white p-2 rounded-xl border border-slate-200 relative">
+                            <canvas id="wave-live-chart"></canvas>
+                        </div>
+
+                        <div class="bg-white p-3 rounded-xl border border-slate-200 space-y-1">
+                            <div class="flex justify-between text-xs md:text-sm font-black text-slate-800">
+                                <span>② 電圧の大きさ（スライダーで調整）：</span>
+                                <span id="voltage-slider-val" class="text-blue-600">5 V</span>
+                            </div>
+                            <input type="range" id="voltage-slider" min="1" max="10" value="5" class="w-full bg-slate-200 rounded-lg appearance-none cursor-pointer">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Slide 5: 【電源①】電池の種類（一次電池と二次電池） ===== -->
+        <section id="slide-4" class="slide-container hidden">
+            <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-md space-y-5">
+                <div class="border-b border-slate-200 pb-3 flex items-center justify-between">
+                    <span class="text-blue-600 font-bold tracking-wider text-sm md:text-base">SLIDE 05 / 11</span>
+                    <span class="bg-blue-50 text-blue-700 border border-blue-200 text-xs md:text-sm px-3 py-1 rounded-full font-bold">電源の種類 ①・直流</span>
+                </div>
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <h2 class="text-2xl md:text-3xl font-black text-slate-900 flex items-center gap-2">
+                        <i class="fa-solid fa-battery-three-quarters text-emerald-600"></i> <ruby>直流<rt>ちょくりゅう</rt></ruby>の電源：電池の種類
+                    </h2>
+                    <span class="text-xs md:text-sm font-bold text-slate-600">👇 カードをタップすると特徴に注目できます！</span>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-5">
+                    <!-- 一次電池グループ -->
+                    <div class="bg-amber-50/60 border-2 border-amber-300 rounded-2xl p-5 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-xl font-black text-amber-950">🔋 <ruby>一次電池<rt>いちじでんち</rt></ruby></h3>
+                            <span class="bg-amber-500 text-white text-xs font-black px-3 py-1 rounded-full">充電ができない（使い切り）</span>
+                        </div>
+
+                        <button type="button" onclick="this.classList.toggle('ring-4'); this.classList.toggle('ring-amber-400');" class="w-full text-left bg-white p-4 rounded-xl border border-amber-200 card-interactive space-y-1">
+                            <div class="flex justify-between items-center">
+                                <span class="font-black text-base md:text-lg text-slate-900">① マンガン<ruby>乾電池<rt>かんでんち</rt></ruby></span>
+                                <span class="text-xs font-bold bg-slate-100 text-slate-700 px-2 py-0.5 rounded">価格が安い</span>
+                            </div>
+                            <p class="text-xs md:text-sm text-slate-700">
+                                <strong>小さい電流</strong>で動くものに使われる。休ませると少し電圧が回復する特徴がある。<br>
+                                <span class="text-blue-700 font-bold">例：かけ時計、リモコン など</span>
+                            </p>
+                        </button>
+
+                        <button type="button" onclick="this.classList.toggle('ring-4'); this.classList.toggle('ring-amber-400');" class="w-full text-left bg-white p-4 rounded-xl border border-amber-200 card-interactive space-y-1">
+                            <div class="flex justify-between items-center">
+                                <span class="font-black text-base md:text-lg text-slate-900">② アルカリ<ruby>乾電池<rt>かんでんち</rt></ruby></span>
+                                <span class="text-xs font-bold bg-amber-100 text-amber-800 px-2 py-0.5 rounded">パワーが強い</span>
+                            </div>
+                            <p class="text-xs md:text-sm text-slate-700">
+                                <strong>大きい電流</strong>が必要なものや、長時間続けて使うものに向いている。<br>
+                                <span class="text-blue-700 font-bold">例：ラジコン、<ruby>懐中電灯<rt>かいちゅうでんとう</rt></ruby> など</span>
+                            </p>
+                        </button>
+                    </div>
+
+                    <!-- 二次電池グループ -->
+                    <div class="bg-emerald-50/60 border-2 border-emerald-300 rounded-2xl p-5 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-xl font-black text-emerald-950">♻️ <ruby>二次電池<rt>にじでんち</rt></ruby>（<ruby>蓄電池<rt>ちくでんち</rt></ruby>）</h3>
+                            <span class="bg-emerald-600 text-white text-xs font-black px-3 py-1 rounded-full">くり返し充電ができる！</span>
+                        </div>
+
+                        <button type="button" onclick="this.classList.toggle('ring-4'); this.classList.toggle('ring-emerald-400');" class="w-full text-left bg-white p-4 rounded-xl border border-emerald-200 card-interactive space-y-1">
+                            <div class="flex justify-between items-center">
+                                <span class="font-black text-base md:text-lg text-slate-900">① ニッケル・<ruby>水素<rt>すいそ</rt></ruby><ruby>蓄電池<rt>ちくでんち</rt></ruby></span>
+                                <span class="text-xs font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded">乾電池型もあり</span>
+                            </div>
+                            <p class="text-xs md:text-sm text-slate-700">
+                                <strong>長く使用するもの</strong>などに使用される。充電式乾電池（エネループなど）としても身近。<br>
+                                <span class="text-blue-700 font-bold">例：デジタルカメラ、携帯ゲーム機 など</span>
+                            </p>
+                        </button>
+
+                        <button type="button" onclick="this.classList.toggle('ring-4'); this.classList.toggle('ring-emerald-400');" class="w-full text-left bg-white p-4 rounded-xl border border-emerald-200 card-interactive space-y-1">
+                            <div class="flex justify-between items-center">
+                                <span class="font-black text-base md:text-lg text-slate-900">② リチウムイオン電池</span>
+                                <span class="text-xs font-bold bg-blue-100 text-blue-800 px-2 py-0.5 rounded">軽量・大容量</span>
+                            </div>
+                            <p class="text-xs md:text-sm text-slate-700">
+                                大きさの割に<strong>軽く、大きな電流を取り出せる</strong>ため、現代の携帯機器に大活躍。<br>
+                                <span class="text-blue-700 font-bold">例：スマートフォン、ノートPC、電気自動車 など</span>
+                            </p>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Slide 6: 【電源②】コンセントと周波数（50Hz・60Hz）＆ACアダプター ===== -->
+        <section id="slide-5" class="slide-container hidden">
+            <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-md space-y-5">
+                <div class="border-b border-slate-200 pb-3 flex items-center justify-between">
+                    <span class="text-blue-600 font-bold tracking-wider text-sm md:text-base">SLIDE 06 / 11</span>
+                    <span class="bg-blue-50 text-blue-700 border border-blue-200 text-xs md:text-sm px-3 py-1 rounded-full font-bold">電源の種類 ②・交流</span>
+                </div>
+                <h2 class="text-2xl md:text-3xl font-black text-slate-900 flex items-center gap-2">
+                    <i class="fa-solid fa-plug-circle-bolt text-blue-600"></i> コンセントの<ruby>周波数<rt>しゅうはすう</rt></ruby>とACアダプター
+                </h2>
+
+                <div class="grid md:grid-cols-2 gap-6 items-stretch">
+                    <!-- 左：東日本50Hz と 西日本60Hz -->
+                    <div class="bg-blue-50/50 border-2 border-blue-200 rounded-2xl p-5 flex flex-col justify-between space-y-3">
+                        <div class="space-y-2">
+                            <h3 class="text-xl font-black text-slate-900">🗾 東日本（50Hz）と西日本（60Hz）</h3>
+                            <p class="text-sm text-slate-700">
+                                コンセント（<ruby>交流<rt>こうりゅう</rt></ruby>）の1秒間に波打つ回数を<strong><ruby>周波数<rt>しゅうはすう</rt></ruby>（単位：Hz ヘルツ）</strong>といいます。明治時代に輸入した発電機の違いから、東西で周波数が分かれています。
+                            </p>
+                        </div>
+
+                        <!-- 日本列島の周波数イメージSVG -->
+                        <div class="bg-white p-3 rounded-xl border border-blue-200">
+                            <svg viewBox="0 0 340 145" class="w-full h-36">
+                                <!-- 西日本ブロック -->
+                                <rect x="15" y="45" width="135" height="75" rx="14" fill="#fef08a" stroke="#ca8a04" stroke-width="2.5"/>
+                                <text x="82" y="76" text-anchor="middle" font-size="15" font-weight="900" fill="#854d0e">西日本エリア</text>
+                                <text x="82" y="102" text-anchor="middle" font-size="20" font-weight="900" fill="#b45309">60 Hz</text>
+
+                                <!-- 境界線（富士川・糸魚川） -->
+                                <line x1="168" y1="15" x2="168" y2="132" stroke="#16a34a" stroke-width="4" stroke-dasharray="6 4"/>
+                                <rect x="132" y="10" width="72" height="22" rx="6" fill="#16a34a"/>
+                                <text x="168" y="25" text-anchor="middle" font-size="10" font-weight="900" fill="#ffffff">静岡・新潟付近</text>
+
+                                <!-- 東日本ブロック -->
+                                <rect x="188" y="25" width="135" height="80" rx="14" fill="#bae6fd" stroke="#0284c7" stroke-width="2.5"/>
+                                <text x="255" y="58" text-anchor="middle" font-size="15" font-weight="900" fill="#075985">東日本エリア</text>
+                                <text x="255" y="84" text-anchor="middle" font-size="20" font-weight="900" fill="#0369a1">50 Hz</text>
+                            </svg>
+                        </div>
+
+                        <div class="bg-amber-50 border border-amber-300 rounded-xl p-3 text-xs md:text-sm font-bold text-amber-950">
+                            ⚠️ 東京（50Hz）で買った周波数専用の電化製品は、大阪（60Hz）では使えないことがあります（現在は両対応製品も多い）。
+                        </div>
+                    </div>
+
+                    <!-- 右：ACアダプターの働き -->
+                    <div class="bg-slate-50 border-2 border-slate-300 rounded-2xl p-5 flex flex-col justify-between space-y-3">
+                        <div class="space-y-2">
+                            <h3 class="text-xl font-black text-slate-900">🔌 ACアダプターの働き</h3>
+                            <p class="text-sm text-slate-700">
+                                スマホやゲーム機などの精密機器は<strong><ruby>直流<rt>ちょくりゅう</rt></ruby>（DC）</strong>で動きます。そこで、コンセントの電気を変換する<strong>ACアダプター</strong>が使われます。
+                            </p>
+                        </div>
+
+                        <!-- AC→DC変換アニメーションSVG -->
+                        <div class="bg-white p-3 rounded-xl border border-slate-200">
+                            <svg viewBox="0 0 340 145" class="w-full h-36">
+                                <!-- コンセント側 -->
+                                <rect x="14" y="45" width="66" height="54" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+                                <text x="47" y="68" text-anchor="middle" font-size="12" font-weight="900" fill="#1e40af">コンセント</text>
+                                <text x="47" y="86" text-anchor="middle" font-size="11" font-weight="bold" fill="#1d4ed8">交流(AC)</text>
+
+                                <!-- 矢印1 -->
+                                <line x1="82" y1="72" x2="122" y2="72" stroke="#2563eb" stroke-width="4" class="animate-flow"/>
+
+                                <!-- ACアダプター本体 -->
+                                <rect x="124" y="34" width="92" height="76" rx="12" fill="#1e293b" stroke="#0f172a" stroke-width="2.5"/>
+                                <text x="170" y="64" text-anchor="middle" font-size="12" font-weight="900" fill="#fde047">ACアダプター</text>
+                                <text x="170" y="84" text-anchor="middle" font-size="10" font-weight="bold" fill="#e2e8f0">AC ➔ DC 変換</text>
+                                <text x="170" y="99" text-anchor="middle" font-size="9" fill="#94a3b8">電圧も下げる</text>
+
+                                <!-- 矢印2 -->
+                                <line x1="218" y1="72" x2="258" y2="72" stroke="#e11d48" stroke-width="4" class="animate-flow"/>
+
+                                <!-- スマホ側 -->
+                                <rect x="260" y="45" width="66" height="54" rx="8" fill="#ffe4e6" stroke="#e11d48" stroke-width="2"/>
+                                <text x="293" y="68" text-anchor="middle" font-size="12" font-weight="900" fill="#9f1239">スマホ・PC</text>
+                                <text x="293" y="86" text-anchor="middle" font-size="11" font-weight="bold" fill="#be123c">直流(DC)</text>
+                            </svg>
+                        </div>
+
+                        <div class="bg-blue-50 border border-blue-200 rounded-xl p-3 text-xs md:text-sm font-bold text-blue-950">
+                            💡 ポイント：コンセントの<strong><ruby>交流<rt>こうりゅう</rt></ruby>（AC 100V）</strong>を、機器が使える<strong><ruby>直流<rt>ちょくりゅう</rt></ruby>（DC 5Vなど）</strong>に変換する装置がACアダプターです！
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Slide 7: 【節電】なぜ節電が必要なの？ ===== -->
+        <section id="slide-6" class="slide-container hidden">
+            <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-md space-y-5">
+                <div class="border-b border-slate-200 pb-3 flex items-center justify-between">
+                    <span class="text-blue-600 font-bold tracking-wider text-sm md:text-base">SLIDE 07 / 11</span>
+                    <span class="bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs md:text-sm px-3 py-1 rounded-full font-bold">節電の意義</span>
+                </div>
+                <h2 class="text-2xl md:text-3xl font-black text-slate-900 flex items-center gap-2">
+                    <i class="fa-solid fa-leaf text-emerald-600"></i> なぜ「<ruby>節電<rt>せつでん</rt></ruby>」が必要なの？
+                </h2>
+
+                <div class="grid md:grid-cols-12 gap-5 items-center">
+                    <!-- 左：2つの大きなメリット -->
+                    <div class="md:col-span-5 space-y-4">
+                        <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 space-y-1.5">
+                            <span class="bg-amber-500 text-white text-xs font-black px-2.5 py-0.5 rounded-full">理由 ① 家計にやさしい</span>
+                            <h3 class="text-lg font-black text-slate-900">💰 電気料金の低減（節約）</h3>
+                            <p class="text-xs md:text-sm text-slate-700 leading-relaxed">
+                                電気料金は<strong>電気の使用量（消費量）</strong>に応じて請求されます。ムダな電気を減らすことで、お家の電気代を節約できます！
+                            </p>
+                        </div>
+
+                        <div class="bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-4 space-y-1.5">
+                            <span class="bg-emerald-600 text-white text-xs font-black px-2.5 py-0.5 rounded-full">理由 ② 地球にやさしい</span>
+                            <h3 class="text-lg font-black text-slate-900">🌍 CO₂<ruby>排出<rt>はいしゅつ</rt></ruby>の削減・環境保護</h3>
+                            <p class="text-xs md:text-sm text-slate-700 leading-relaxed">
+                                日本の<ruby>火力発電<rt>かりょくはつでん</rt></ruby>などでは、電気をつくる際に二酸化炭素（CO₂）が発生します。節電は<strong><ruby>地球温暖化<rt>ちきゅうおんだんか</rt></ruby>を防ぐ</strong>ことにつながります！
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 右：Chart.js 年間節約金額＆CO2削減量グラフ -->
+                    <div class="md:col-span-7 bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h3 class="text-sm md:text-base font-black text-slate-800">📊 身近な節電行動による年間効果（資源エネルギー庁データ）</h3>
+                        </div>
+                        <div class="h-56 relative bg-white p-2 rounded-xl border border-slate-200">
+                            <canvas id="saving-bar-chart"></canvas>
+                        </div>
+                        <p class="text-xs text-slate-600 font-bold text-right">
+                            ※ 1つひとつの行動は小さくても、1年間続けると大きな節約＆CO₂削減になります！
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Slide 8: 【クールチョイス】賢い選択（COOL CHOICE）とは？ ===== -->
+        <section id="slide-7" class="slide-container hidden">
+            <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-md space-y-5">
+                <div class="border-b border-slate-200 pb-3 flex items-center justify-between">
+                    <span class="text-blue-600 font-bold tracking-wider text-sm md:text-base">SLIDE 08 / 11</span>
+                    <span class="bg-sky-50 text-sky-700 border border-sky-200 text-xs md:text-sm px-3 py-1 rounded-full font-bold">クールチョイス</span>
+                </div>
+                <h2 class="text-2xl md:text-3xl font-black text-slate-900 flex items-center gap-2">
+                    <i class="fa-solid fa-earth-asia text-sky-600"></i> 未来を守る「クールチョイス（COOL CHOICE）」とは？
+                </h2>
+
+                <div class="bg-gradient-to-r from-sky-50 to-emerald-50 border-2 border-sky-300 rounded-2xl p-4 space-y-2">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="bg-sky-600 text-white text-xs font-black px-3 py-1 rounded-full">2030年度目標：温室効果ガス 26% 削減（2013年度比）</span>
+                    </div>
+                    <p class="text-sm md:text-base text-slate-800 font-bold leading-relaxed">
+                        <ruby>地球温暖化<rt>ちきゅうおんだんか</rt></ruby>を防ぐために、省エネ・低炭素型の製品・サービス・行動など、あらゆる<strong>「<ruby>賢<rt>かしこ</rt></ruby>い選択（COOL CHOICE）」</strong>を促す国民運動です。私たちの小さな行動の積み重ねで、未来の地球を守ることができます！
+                    </p>
+                </div>
+
+                <div class="space-y-2">
+                    <p class="text-xs md:text-sm font-black text-slate-700">👇 普段できる「クールチョイス行動」の例（タップして注目してみよう！）</p>
+                    <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-3">
+                        <button type="button" onclick="this.classList.toggle('ring-4'); this.classList.toggle('ring-sky-400');" class="text-left bg-slate-50 border-2 border-slate-200 rounded-xl p-3.5 card-interactive space-y-1">
+                            <div class="text-lg">🔌 <span class="font-black text-slate-900 text-sm md:text-base">プラグを抜いて待機電力ゼロ</span></div>
+                            <p class="text-xs text-slate-600 font-bold">年間 約2,460円節約 ／ CO₂ 54.5kg削減</p>
+                        </button>
+                        <button type="button" onclick="this.classList.toggle('ring-4'); this.classList.toggle('ring-sky-400');" class="text-left bg-slate-50 border-2 border-slate-200 rounded-xl p-3.5 card-interactive space-y-1">
+                            <div class="text-lg">🚿 <span class="font-black text-slate-900 text-sm md:text-base">1日1分、シャワーを短く</span></div>
+                            <p class="text-xs text-slate-600 font-bold">年間 約3,190円節約 ／ CO₂ 29.1kg削減</p>
+                        </button>
+                        <button type="button" onclick="this.classList.toggle('ring-4'); this.classList.toggle('ring-sky-400');" class="text-left bg-slate-50 border-2 border-slate-200 rounded-xl p-3.5 card-interactive space-y-1">
+                            <div class="text-lg">🛁 <span class="font-black text-slate-900 text-sm md:text-base">お風呂の沸かしなおしを減らす</span></div>
+                            <p class="text-xs text-slate-600 font-bold">年間 約6,530円節約 ／ CO₂ 87.0kg削減</p>
+                        </button>
+                        <button type="button" onclick="this.classList.toggle('ring-4'); this.classList.toggle('ring-sky-400');" class="text-left bg-slate-50 border-2 border-slate-200 rounded-xl p-3.5 card-interactive space-y-1">
+                            <div class="text-lg">❄️ <span class="font-black text-slate-900 text-sm md:text-base">冷蔵庫に詰め込みすぎない</span></div>
+                            <p class="text-xs text-slate-600 font-bold">年間 約960円節約 ／ CO₂ 21.3kg削減</p>
+                        </button>
+                        <button type="button" onclick="this.classList.toggle('ring-4'); this.classList.toggle('ring-sky-400');" class="text-left bg-slate-50 border-2 border-slate-200 rounded-xl p-3.5 card-interactive space-y-1">
+                            <div class="text-lg">📺 <span class="font-black text-slate-900 text-sm md:text-base">テレビを見ないときは消す</span></div>
+                            <p class="text-xs text-slate-600 font-bold">年間 約370円節約 ／ CO₂ 8.2kg削減</p>
+                        </button>
+                        <button type="button" onclick="this.classList.toggle('ring-4'); this.classList.toggle('ring-sky-400');" class="text-left bg-slate-50 border-2 border-slate-200 rounded-xl p-3.5 card-interactive space-y-1">
+                            <div class="text-lg">🛍️ <span class="font-black text-slate-900 text-sm md:text-base">マイバッグ・水筒を持ち歩く</span></div>
+                            <p class="text-xs text-slate-600 font-bold">ごみ削減 ＆ 資源を大切にする行動</p>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Slide 9: 【体験ゲーム】クールチョイス節電すごろく ===== -->
+        <section id="slide-8" class="slide-container hidden">
+            <div class="bg-white border border-slate-200 rounded-2xl p-5 md:p-6 shadow-md space-y-3">
+                <div class="border-b border-slate-200 pb-2.5 flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-blue-600 font-bold tracking-wider text-sm md:text-base">SLIDE 09 / 11</span>
+                    <div class="flex items-center gap-2">
+                        <span class="bg-amber-100 text-amber-900 border border-amber-300 text-xs px-3 py-1 rounded-full font-black">
+                            🎲 ルール：①楽しく交流 ②あがりはぴったり！ ③止まったマスを読み上げよう
+                        </span>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h2 class="text-xl md:text-2xl font-black text-slate-900 flex items-center gap-2">
+                        <i class="fa-solid fa-dice text-amber-500"></i> クールチョイス節電すごろく（全31マス）
+                    </h2>
+
+                    <!-- プレイヤー人数・周回モード切替 -->
+                    <div class="flex flex-wrap items-center gap-2">
+                        <select id="sugoroku-players-select" onchange="resetSugoroku()" class="bg-slate-100 border-2 border-slate-300 text-xs md:text-sm font-black rounded-xl px-2.5 py-1.5 text-slate-800">
+                            <option value="1">1人プレイ（練習）</option>
+                            <option value="2">2人対戦</option>
+                            <option value="3">3人対戦</option>
+                            <option value="4" selected>4人対戦（班活動）</option>
+                        </select>
+                        <button type="button" onclick="toggleSugorokuRound()" id="sugoroku-round-btn" class="bg-indigo-100 hover:bg-indigo-200 text-indigo-900 border border-indigo-300 text-xs font-black px-3 py-1.5 rounded-xl">
+                            🏆 1周目：ポイント制なし
+                        </button>
+                        <button type="button" onclick="resetSugoroku()" class="bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-black px-3 py-1.5 rounded-xl">
+                            リセット
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-12 gap-4 items-stretch">
+                    <!-- 左：31マスのすごろくボード -->
+                    <div class="md:col-span-8 bg-emerald-50/70 p-3 rounded-2xl border-2 border-emerald-300">
+                        <div id="sugoroku-board" class="grid grid-cols-4 sm:grid-cols-6 gap-1.5 max-h-[340px] overflow-y-auto pr-1">
+                            <!-- JSでSTART〜31〜GOALまで自動生成 -->
+                        </div>
+                    </div>
+
+                    <!-- 右：サイコロ操作＆読み上げカード -->
+                    <div class="md:col-span-4 flex flex-col justify-between gap-3">
+                        <!-- プレイヤー状況 -->
+                        <div id="sugoroku-scoreboard" class="bg-slate-50 p-3 rounded-xl border border-slate-300 grid grid-cols-2 gap-1.5 text-xs font-bold">
+                            <!-- JSで描画 -->
+                        </div>
+
+                        <!-- 止まったマスの読み上げカード -->
+                        <div id="sugoroku-message-card" class="bg-amber-50 border-2 border-amber-400 rounded-2xl p-3.5 flex-grow flex flex-col justify-center space-y-1.5 shadow-inner">
+                            <div class="text-xs font-black text-amber-800 flex items-center gap-1">
+                                <i class="fa-solid fa-volume-high"></i> 止まったマスを読み上げよう！
+                            </div>
+                            <div id="sugoroku-cell-title" class="text-base md:text-lg font-black text-slate-900 leading-snug">
+                                「サイコロを振る」を押してスタート！
+                            </div>
+                            <div id="sugoroku-cell-detail" class="text-xs font-bold text-emerald-800">
+                                ゴール（32マス目）にぴったりの数で到着するとあがり！オーバーすると戻ります。
+                            </div>
+                        </div>
+
+                        <!-- サイコロを振るボタン -->
+                        <button type="button" id="roll-dice-btn" onclick="rollSugorokuDice()" class="w-full bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 active:scale-95 text-slate-950 font-black py-3.5 px-4 rounded-2xl shadow-lg text-base md:text-lg flex items-center justify-center gap-3 transition">
+                            <span id="dice-icon" class="text-2xl">🎲</span>
+                            <span id="roll-btn-label">1P の番：サイコロを振る！</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Slide 10: 【理解度チェック】確認4択クイズ ===== -->
+        <section id="slide-9" class="slide-container hidden">
+            <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-md space-y-6">
+                <div class="border-b border-slate-200 pb-3 flex items-center justify-between">
+                    <span class="text-blue-600 font-bold tracking-wider text-sm md:text-base">SLIDE 10 / 11</span>
+                    <span class="bg-amber-50 text-amber-800 border border-amber-200 text-xs md:text-sm px-3 py-1 rounded-full font-bold">確認クイズ</span>
+                </div>
+                <h2 class="text-2xl md:text-3xl font-black text-slate-900 flex items-center gap-2">
+                    <i class="fa-solid fa-clipboard-question text-blue-600"></i> 理解度チェック4択クイズ（全4問）
+                </h2>
+
+                <div id="quiz-box" class="space-y-5">
+                    <div class="flex justify-between items-center text-sm text-slate-600 border-b border-slate-200 pb-2">
+                        <span id="quiz-progress-text" class="font-bold">問題 1 / 4</span>
+                        <span id="quiz-score-live" class="font-bold text-blue-600">現在のスコア: 0 点</span>
+                    </div>
+
+                    <h3 id="quiz-question" class="text-lg md:text-2xl font-bold text-slate-900 leading-snug">
+                        質問を読み込み中...
+                    </h3>
+
+                    <div id="quiz-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+
+                    <div id="quiz-explanation" class="hidden p-4 rounded-xl border-2 text-base font-medium"></div>
+
+                    <div class="text-right">
+                        <button id="quiz-next-btn" onclick="nextQuizQuestion()" class="hidden bg-blue-600 hover:bg-blue-700 text-white font-bold px-8 py-3.5 rounded-xl shadow text-base transition">
+                            次の問題へ ➔
+                        </button>
+                    </div>
+                </div>
+
+                <!-- クイズ結果画面 -->
+                <div id="quiz-result-box" class="hidden space-y-6 text-center">
+                    <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 space-y-4">
+                        <h3 class="text-2xl md:text-3xl font-bold text-slate-900">🎉 クイズ終了！結果発表</h3>
+                        <p id="quiz-final-score" class="text-3xl md:text-4xl font-black text-blue-600">4 問中 4 問 正解！ (100点)</p>
+
+                        <div class="max-w-xs mx-auto h-48 relative">
+                            <canvas id="quiz-chart"></canvas>
+                        </div>
+
+                        <p id="quiz-feedback-msg" class="text-base md:text-lg font-bold text-slate-800">素晴らしい！電気エネルギーとクールチョイスをしっかり理解できていますね！</p>
+
+                        <div class="pt-2 flex flex-wrap justify-center gap-3">
+                            <button onclick="restartQuiz()" class="bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold px-6 py-3 rounded-xl text-base transition border border-slate-300">
+                                もう一度挑戦する
+                            </button>
+                            <button onclick="nextSlide()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-7 py-3 rounded-xl text-base transition shadow">
+                                今日のまとめへ進む ›
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Slide 11: 【まとめ】今日の要点 ＆ エコ行動セルフチェック ===== -->
+        <section id="slide-10" class="slide-container hidden">
+            <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-md space-y-6">
+                <div class="border-b border-slate-200 pb-3 flex items-center justify-between">
+                    <span class="text-blue-600 font-bold tracking-wider text-sm md:text-base">SLIDE 11 / 11</span>
+                    <span class="bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs md:text-sm px-3 py-1 rounded-full font-bold">まとめ・実践への導線</span>
+                </div>
+                <h2 class="text-2xl md:text-3xl font-black text-slate-900 flex items-center gap-2">
+                    <i class="fa-solid fa-flag-checkered text-emerald-600"></i> 今日のまとめ ＆ クールチョイス実践宣言
+                </h2>
+
+                <!-- 今日の3大ポイント -->
+                <div class="grid md:grid-cols-3 gap-4">
+                    <div class="bg-rose-50/60 border-2 border-rose-200 p-4 rounded-2xl space-y-1.5">
+                        <span class="bg-rose-600 text-white text-xs font-black px-2.5 py-0.5 rounded-full">まとめ ①</span>
+                        <h3 class="font-black text-slate-900 text-base md:text-lg"><ruby>直流<rt>ちょくりゅう</rt></ruby>と<ruby>交流<rt>こうりゅう</rt></ruby></h3>
+                        <p class="text-xs md:text-sm text-slate-700 leading-relaxed">
+                            電池は向き・大きさが一定の<strong>直流(DC)</strong>、コンセントは周期的に変わる<strong>交流(AC)</strong>で東日本50Hz・西日本60Hzです。
+                        </p>
+                    </div>
+                    <div class="bg-blue-50/60 border-2 border-blue-200 p-4 rounded-2xl space-y-1.5">
+                        <span class="bg-blue-600 text-white text-xs font-black px-2.5 py-0.5 rounded-full">まとめ ②</span>
+                        <h3 class="font-black text-slate-900 text-base md:text-lg">電池とACアダプター</h3>
+                        <p class="text-xs md:text-sm text-slate-700 leading-relaxed">
+                            充電できる電池が<strong>二次電池</strong>、コンセントの交流を機器用の直流に変えるのが<strong>ACアダプター</strong>です。
+                        </p>
+                    </div>
+                    <div class="bg-emerald-50/60 border-2 border-emerald-200 p-4 rounded-2xl space-y-1.5">
+                        <span class="bg-emerald-600 text-white text-xs font-black px-2.5 py-0.5 rounded-full">まとめ ③</span>
+                        <h3 class="font-black text-slate-900 text-base md:text-lg"><ruby>節電<rt>せつでん</rt></ruby>とクールチョイス</h3>
+                        <p class="text-xs md:text-sm text-slate-700 leading-relaxed">
+                            節電は電気代の節約とCO₂削減につながります。日々の<strong>賢い選択</strong>で地球環境を守りましょう！
+                        </p>
+                    </div>
+                </div>
+
+                <!-- タップして完了できるチェックリスト -->
+                <div class="bg-slate-50 p-5 rounded-2xl border-2 border-slate-200 space-y-3">
+                    <p class="text-sm md:text-base font-bold text-slate-700">
+                        👇 今日から学校やお家で実践するクールチョイスを<strong>タップして宣言</strong>しよう！
+                    </p>
+                    <div class="grid sm:grid-cols-2 gap-3" id="checklist-grid">
+                        <button type="button" onclick="toggleCheckItem(this)" class="check-item text-left bg-white hover:bg-emerald-50 border-2 border-slate-300 rounded-xl p-3.5 font-bold text-slate-800 flex items-center gap-3 transition text-sm md:text-base">
+                            <i class="fa-regular fa-square text-2xl text-slate-400 check-icon"></i>
+                            <span>① 見ていないテレビや使っていない部屋の明かりをこまめに消す</span>
+                        </button>
+                        <button type="button" onclick="toggleCheckItem(this)" class="check-item text-left bg-white hover:bg-emerald-50 border-2 border-slate-300 rounded-xl p-3.5 font-bold text-slate-800 flex items-center gap-3 transition text-sm md:text-base">
+                            <i class="fa-regular fa-square text-2xl text-slate-400 check-icon"></i>
+                            <span>② 使わない家電のプラグを抜いて待機電力を減らす</span>
+                        </button>
+                        <button type="button" onclick="toggleCheckItem(this)" class="check-item text-left bg-white hover:bg-emerald-50 border-2 border-slate-300 rounded-xl p-3.5 font-bold text-slate-800 flex items-center gap-3 transition text-sm md:text-base">
+                            <i class="fa-regular fa-square text-2xl text-slate-400 check-icon"></i>
+                            <span>③ 冷蔵庫を開ける時間を短くし、詰め込みすぎない</span>
+                        </button>
+                        <button type="button" onclick="toggleCheckItem(this)" class="check-item text-left bg-white hover:bg-emerald-50 border-2 border-slate-300 rounded-xl p-3.5 font-bold text-slate-800 flex items-center gap-3 transition text-sm md:text-base">
+                            <i class="fa-regular fa-square text-2xl text-slate-400 check-icon"></i>
+                            <span>④ 水筒やエコバッグを使い、資源とエネルギーを大切にする</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 発展学習への導線カード -->
+                <div class="bg-gradient-to-r from-emerald-600 to-teal-600 p-5 rounded-2xl text-white shadow-lg flex flex-col md:flex-row items-center justify-between gap-4">
+                    <div class="space-y-1 text-center md:text-left">
+                        <div class="text-xs font-black bg-white/20 inline-block px-3 py-0.5 rounded-full">NEXT STEP・発展学習</div>
+                        <h3 class="text-lg md:text-xl font-black">次のステップ：家庭の電気機器の消費電力（W）を調べてみよう！</h3>
+                        <p class="text-xs md:text-sm text-emerald-100">
+                            ドライヤー・電子レンジ・LED照明などの定格消費電力（W）を比較すると、どの家電の節電効果が高いかが見えてきます！
+                        </p>
+                    </div>
+                    <button type="button" onclick="goToSlide(0)" class="shrink-0 bg-yellow-400 hover:bg-yellow-300 text-slate-950 font-black px-5 py-3 rounded-xl shadow transition flex items-center gap-2 text-sm md:text-base">
+                        <i class="fa-solid fa-rotate-left"></i> 最初のスライドへ戻る
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== 固定フッター ==================== -->
+    <footer class="bg-white/95 backdrop-blur border-t-2 border-slate-200 px-4 py-3 sticky bottom-0 z-40 shadow-md">
+        <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
+            <button id="prev-btn" onclick="prevSlide()" class="bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-800 font-bold px-5 py-3.5 rounded-xl text-base border-2 border-slate-300 transition disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-2 shrink-0">
+                <i class="fa-solid fa-chevron-left"></i> <span>前へ</span>
+            </button>
+
+            <div class="flex-1 max-w-md mx-2">
+                <div class="flex justify-between text-xs md:text-sm text-slate-600 font-bold mb-1">
+                    <span>学習の進み具合</span>
+                    <span id="slide-num-indicator">1 / 11</span>
+                </div>
+                <div class="w-full bg-slate-200 rounded-full h-2.5 overflow-hidden">
+                    <div id="progress-bar" class="bg-blue-600 h-2.5 rounded-full transition-all duration-300" style="width: 9.1%;"></div>
+                </div>
+            </div>
+
+            <button id="next-btn" onclick="nextSlide()" class="bg-blue-600 hover:bg-blue-700 active:scale-95 text-white font-black px-8 md:px-10 py-3.5 rounded-xl text-base md:text-lg transition shadow-lg flex items-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed shrink-0">
+                <span>次へ</span> <i class="fa-solid fa-chevron-right"></i>
+            </button>
+        </div>
+    </footer>
+
+    <!-- ==================== JavaScript メインロジック ==================== -->
+    <script>
+        // ---------- 1. スライド切り替えロジック (全11スライド) ----------
+        let currentSlide = 0;
+        const totalSlides = 11;
+
+        function goToSlide(index) {
+            if (index >= 0 && index < totalSlides) {
+                currentSlide = index;
+                updateSlideUI();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function updateSlideUI() {
+            for (let i = 0; i < totalSlides; i++) {
+                const slide = document.getElementById(`slide-${i}`);
+                if (slide) {
+                    slide.classList.add('hidden');
+                    slide.classList.remove('slide-active');
+                }
+            }
+
+            const activeSlide = document.getElementById(`slide-${currentSlide}`);
+            if (activeSlide) {
+                activeSlide.classList.remove('hidden');
+                setTimeout(() => activeSlide.classList.add('slide-active'), 10);
+            }
+
+            document.getElementById('slide-select').value = currentSlide;
+            document.getElementById('slide-num-indicator').innerText = `${currentSlide + 1} / ${totalSlides}`;
+            const progressPercent = ((currentSlide + 1) / totalSlides) * 100;
+            document.getElementById('progress-bar').style.width = `${progressPercent}%`;
+
+            document.getElementById('prev-btn').disabled = (currentSlide === 0);
+            document.getElementById('next-btn').disabled = (currentSlide === totalSlides - 1);
+
+            if (currentSlide === 3 && !waveChartInstance) {
+                initWaveChart();
+                updateWaveLab();
+            }
+            if (currentSlide === 6 && !savingBarChartInstance) {
+                initSavingBarChart();
+            }
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides - 1) {
+                currentSlide++;
+                updateSlideUI();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                updateSlideUI();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+            if (e.key === 'ArrowRight') nextSlide();
+            if (e.key === 'ArrowLeft') prevSlide();
+        });
+
+        document.getElementById('slide-select').addEventListener('change', (e) => {
+            currentSlide = parseInt(e.target.value, 10);
+            updateSlideUI();
+        });
+
+        document.getElementById('fullscreen-btn').addEventListener('click', () => {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen().catch(() => {});
+            } else if (document.exitFullscreen) {
+                document.exitFullscreen();
+            }
+        });
+
+
+        // ---------- 2. Slide 4: 直流・交流 リアルタイム波形＆変換ラボ ----------
+        let waveMode = 'dc';
+        let waveChartInstance = null;
+
+        function initWaveChart() {
+            const ctx = document.getElementById('wave-live-chart');
+            if (!ctx) return;
+            const labels = Array.from({ length: 41 }, (_, i) => `${(i * 2.5).toFixed(0)}ms`);
+
+            waveChartInstance = new Chart(ctx.getContext('2d'), {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [
+                        {
+                            label: '出力電圧 (V)',
+                            data: Array(41).fill(5),
+                            borderColor: '#e11d48',
+                            backgroundColor: 'rgba(225, 29, 72, 0.12)',
+                            borderWidth: 3.5,
+                            pointRadius: 0,
+                            tension: 0.35,
+                            fill: true
+                        },
+                        {
+                            label: '変換前の交流 (AC)',
+                            data: [],
+                            borderColor: '#94a3b8',
+                            borderDash: [5, 5],
+                            borderWidth: 2,
+                            pointRadius: 0,
+                            tension: 0.35,
+                            hidden: true
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    animation: { duration: 150 },
+                    plugins: {
+                        legend: {
+                            display: true,
+                            labels: { font: { family: 'Noto Sans JP', size: 11, weight: 'bold' } }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            min: -12,
+                            max: 12,
+                            grid: { color: (c) => c.tick.value === 0 ? '#0f172a' : '#e2e8f0' },
+                            ticks: { font: { size: 11, weight: 'bold' } }
+                        },
+                        x: {
+                            ticks: { maxTicksLimit: 6, font: { size: 10 } }
+                        }
+                    }
+                }
+            });
+        }
+
+        function setWaveMode(mode) {
+            waveMode = mode;
+            const modes = ['dc', 'ac50', 'ac60', 'adapter'];
+            modes.forEach(m => {
+                const btn = document.getElementById(`mode-${m}`);
+                if (!btn) return;
+                if (m === mode) {
+                    btn.className = 'p-2.5 rounded-xl font-black text-xs bg-blue-600 text-white border-2 border-yellow-300 shadow';
+                } else {
+                    btn.className = 'p-2.5 rounded-xl font-black text-xs bg-slate-700 text-slate-200 border-2 border-transparent';
+                }
+            });
+            updateWaveLab();
+        }
+
+        function updateWaveLab() {
+            const volt = parseInt(document.getElementById('voltage-slider').value, 10);
+            document.getElementById('voltage-slider-val').innerText = `${volt} V`;
+
+            const srcText = document.getElementById('lab-source-text');
+            const wire1 = document.getElementById('lab-wire-1');
+            const adapterBox = document.getElementById('lab-adapter-box');
+            const adapterLabel = document.getElementById('lab-adapter-label');
+            const wire2 = document.getElementById('lab-wire-2');
+            const loadText = document.getElementById('lab-load-text');
+            const desc = document.getElementById('lab-wave-desc');
+            const badge = document.getElementById('wave-badge');
+
+            let mainData = [];
+            let subData = [];
+
+            for (let i = 0; i <= 40; i++) {
+                const t = i / 40; // 0 〜 0.1秒相当
+                if (waveMode === 'dc') {
+                    mainData.push(volt);
+                } else if (waveMode === 'ac50') {
+                    mainData.push(Number((volt * Math.sin(2 * Math.PI * 5 * t)).toFixed(2)));
+                } else if (waveMode === 'ac60') {
+                    mainData.push(Number((volt * Math.sin(2 * Math.PI * 6 * t)).toFixed(2)));
+                } else if (waveMode === 'adapter') {
+                    subData.push(Number((volt * Math.sin(2 * Math.PI * 5 * t)).toFixed(2)));
+                    mainData.push(Number((volt * 0.6).toFixed(2)));
+                }
+            }
+
+            if (waveMode === 'dc') {
+                srcText.textContent = '乾電池(DC)';
+                wire1.setAttribute('stroke', '#f43f5e');
+                wire1.setAttribute('class', 'animate-flow');
+                adapterBox.setAttribute('fill', '#334155');
+                adapterLabel.textContent = '直結';
+                wire2.setAttribute('stroke', '#f43f5e');
+                wire2.setAttribute('class', 'animate-flow');
+                loadText.textContent = '豆電球';
+                badge.innerText = '直流（DC）：一定波形';
+                badge.className = 'text-xs font-black bg-rose-100 text-rose-800 px-2.5 py-0.5 rounded-full';
+                desc.innerText = `🔋 直流（DC）：常に +${volt}V で一定！向きも大きさも変わりません。`;
+            } else if (waveMode === 'ac50') {
+                srcText.textContent = '東日本50Hz';
+                wire1.setAttribute('stroke', '#38bdf8');
+                wire1.setAttribute('class', 'animate-flow-ac');
+                adapterBox.setAttribute('fill', '#334155');
+                adapterLabel.textContent = '直結';
+                wire2.setAttribute('stroke', '#38bdf8');
+                wire2.setAttribute('class', 'animate-flow-ac');
+                loadText.textContent = '扇風機';
+                badge.innerText = '交流 50Hz（東日本）';
+                badge.className = 'text-xs font-black bg-sky-100 text-sky-800 px-2.5 py-0.5 rounded-full';
+                desc.innerText = `🔌 交流 50Hz：1秒間に50回、＋${volt}V と －${volt}V の間を周期的に入れ替わります。`;
+            } else if (waveMode === 'ac60') {
+                srcText.textContent = '西日本60Hz';
+                wire1.setAttribute('stroke', '#eab308');
+                wire1.setAttribute('class', 'animate-flow-ac');
+                adapterBox.setAttribute('fill', '#334155');
+                adapterLabel.textContent = '直結';
+                wire2.setAttribute('stroke', '#eab308');
+                wire2.setAttribute('class', 'animate-flow-ac');
+                loadText.textContent = '扇風機';
+                badge.innerText = '交流 60Hz（西日本）';
+                badge.className = 'text-xs font-black bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full';
+                desc.innerText = `🔌 交流 60Hz：1秒間に60回入れ替わります（50Hzよりも波の数が少し多くなります）。`;
+            } else if (waveMode === 'adapter') {
+                srcText.textContent = 'コンセント';
+                wire1.setAttribute('stroke', '#38bdf8');
+                wire1.setAttribute('class', 'animate-flow-ac');
+                adapterBox.setAttribute('fill', '#10b981');
+                adapterLabel.textContent = 'AC→DC';
+                wire2.setAttribute('stroke', '#f43f5e');
+                wire2.setAttribute('class', 'animate-flow');
+                loadText.textContent = 'スマホ充電';
+                badge.innerText = 'ACアダプター（交流→直流変換）';
+                badge.className = 'text-xs font-black bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full';
+                desc.innerText = '📱 ACアダプター：点線の波打つ「交流」を、赤色のまっすぐな「直流」に変換してスマホを充電！';
+            }
+
+            if (waveChartInstance) {
+                waveChartInstance.data.datasets[0].data = mainData;
+                waveChartInstance.data.datasets[0].borderColor = (waveMode === 'dc' || waveMode === 'adapter') ? '#e11d48' : '#2563eb';
+                waveChartInstance.data.datasets[0].backgroundColor = (waveMode === 'dc' || waveMode === 'adapter') ? 'rgba(225, 29, 72, 0.12)' : 'rgba(37, 99, 235, 0.12)';
+                waveChartInstance.data.datasets[1].data = subData;
+                waveChartInstance.data.datasets[1].hidden = (waveMode !== 'adapter');
+                waveChartInstance.update();
+            }
+        }
+
+        const vSlider = document.getElementById('voltage-slider');
+        if (vSlider) vSlider.addEventListener('input', updateWaveLab);
+
+
+        // ---------- 3. Slide 7: 節電効果比較グラフ (Chart.js) ----------
+        let savingBarChartInstance = null;
+        function initSavingBarChart() {
+            const ctx = document.getElementById('saving-bar-chart');
+            if (!ctx) return;
+            savingBarChartInstance = new Chart(ctx.getContext('2d'), {
+                type: 'bar',
+                data: {
+                    labels: [
+                        'お風呂の沸かしなおし減',
+                        '1日1分シャワー短縮',
+                        '待機電力ゼロ(プラグ抜く)',
+                        '冷蔵庫を詰め込みすぎない',
+                        '温水洗浄便座のフタ閉め',
+                        'テレビを見ない時消す'
+                    ],
+                    datasets: [
+                        {
+                            label: '年間節約金額（円）',
+                            data: [6530, 3190, 2460, 960, 770, 370],
+                            backgroundColor: '#10b981',
+                            borderRadius: 6
+                        }
+                    ]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: true, labels: { font: { family: 'Noto Sans JP', weight: 'bold' } } }
+                    },
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            ticks: { font: { size: 11, weight: 'bold' } }
+                        },
+                        y: {
+                            ticks: { font: { family: 'Noto Sans JP', size: 11, weight: 'bold' } }
+                        }
+                    }
+                }
+            });
+        }
+
+
+        // ---------- 4. Slide 9: クールチョイス節電すごろく ----------
+        const SUGOROKU_CELLS = [
+            { num: 0, text: "START（出発）", detail: "クールチョイス節電すごろくへようこそ！", type: "start" },
+            { num: 1, text: "レジ袋をもらわないようにエコバッグを持ち歩こう", detail: "ごみ削減・省資源のクールチョイス！", type: "eco" },
+            { num: 2, text: "歯をみがいているときは水をとめよう", detail: "30秒出しっぱなしで約6リットルの節約！", type: "eco" },
+            { num: 3, text: "ペットボトルをやめて水筒を使おう", detail: "プラスチックごみと製造エネルギーを削減！", type: "eco" },
+            { num: 4, text: "打ち水をすると涼しくなる♪", detail: "水の気化熱で地面の温度を下げよう！", type: "eco" },
+            { num: 5, text: "テレビを見ないときは消そう", detail: "年間で約370円の節約 ／ CO₂削減量 8.2kg", type: "save" },
+            { num: 6, text: "近所のおでかけは歩くか自転車で", detail: "車のCO₂排出ゼロ＆健康アップ！", type: "eco" },
+            { num: 7, text: "冷蔵庫がいっぱいだと中の食べものが冷えにくいよ", detail: "年間で約960円の節約 ／ CO₂削減量 21.3kg", type: "save" },
+            { num: 8, text: "冷蔵庫を開けている時間は短く", detail: "年間で約130円の節約 ／ CO₂削減量 3.0kg", type: "save" },
+            { num: 9, text: "冬は寒いから、冷蔵庫の温度を上げても大丈夫！", detail: "設定を「強」から「中」にして節電しよう！", type: "eco" },
+            { num: 10, text: "宅配便を一度で受け取るとトラックの運転を減らせるよ", detail: "再配達を減らしてCO₂大幅カット！", type: "eco" },
+            { num: 11, text: "お風呂の沸かしなおしを減らす", detail: "年間で約6,530円の節約 ／ CO₂削減量 87.0kg", type: "save" },
+            { num: 12, text: "エレベーターをやめて階段を使えば省エネで健康！", detail: "1フロア上がるごとに約0.1kcal消費＆節電！", type: "eco" },
+            { num: 13, text: "お湯は必要な時に必要なぶんだけ沸かそう！", detail: "電気ポットやケトルの保温電力を節約！", type: "eco" },
+            { num: 14, text: "お風呂のフタを開けっぱなしにしておくと、すぐ冷めちゃうよ！", detail: "フタを閉めてお湯の温度を保とう！", type: "eco" },
+            { num: 15, text: "お風呂の残り湯で洗濯すれば、水を節約できるね♪", detail: "節水＆水道をつくる電気エネルギーの節約！", type: "eco" },
+            { num: 16, text: "必要のない灯りはこまめに消そう", detail: "年間で約100円の節約 ／ CO₂削減量 2.1kg", type: "save" },
+            { num: 17, text: "緑のカーテンが夏の日差しを遮って、お部屋を涼しくしてくれるよ", detail: "ゴーヤやアサガオでエアコン節電！", type: "eco" },
+            { num: 18, text: "エアコンをつけなくても、涼しくすごす工夫をしよう", detail: "風通しを良くしたり服装を工夫しよう！", type: "eco" },
+            { num: 19, text: "古い電化製品はたくさん電気を使うよ", detail: "最新の省エネ家電への買い替えもクールチョイス！", type: "eco" },
+            { num: 20, text: "ノートやえんぴつは最後まで使ってものを大切にしよう！", detail: "ものをつくるエネルギーを大切にしよう！", type: "eco" },
+            { num: 21, text: "熱いものは冷ましてから冷蔵庫にしまおう", detail: "熱いまま入れると庫内の温度が上がり電力を消費！", type: "eco" },
+            { num: 22, text: "お鍋を囲むと、体もお部屋も温まるよ♪", detail: "冬の暖房を控えめにするクールチョイス！", type: "eco" },
+            { num: 23, text: "冷蔵庫を開ける回数を減らすと省エネ！", detail: "中身を整理してすぐ取り出せるようにしよう！", type: "eco" },
+            { num: 24, text: "1日1分、シャワーを短く", detail: "年間で約3,190円の節約 ／ CO₂削減量 29.1kg", type: "save" },
+            { num: 25, text: "食べ残しを減らしてごみを減らそう！", detail: "食品ロス削減も大切なエコ活動！", type: "eco" },
+            { num: 26, text: "きちんと分別してリサイクル♪", detail: "資源をくり返し使ってCO₂削減！", type: "eco" },
+            { num: 27, text: "掃除機の中にたまったごみはこまめに捨てよう", detail: "年間で約30円の節約 ／ CO₂削減量 0.8kg", type: "save" },
+            { num: 28, text: "部屋を片付けて、掃除機をかける時間を短くしよう", detail: "年間で約120円の節約 ／ CO₂削減量 2.7kg", type: "save" },
+            { num: 29, text: "プラグを抜いて待機電力をゼロ！", detail: "年間で約2,460円の節約 ／ CO₂削減量 54.5kg", type: "save" },
+            { num: 30, text: "晴れた日はお日様の力で洗濯物を乾かそう♪", detail: "乾燥機の電気を使わず太陽エネルギー活用！", type: "eco" },
+            { num: 31, text: "使わない時はトイレのフタをしめよう！（温水洗浄便座）", detail: "年間で約770円の節約 ／ CO₂削減量 17.0kg", type: "save" },
+            { num: 32, text: "🎉 GOAL（クールチョイス達成！）", detail: "おめでとう！ぴったりの数であがりました！", type: "goal" }
+        ];
+
+        const PLAYER_COLORS = [
+            { name: "1P", bg: "bg-rose-600", text: "text-white", border: "border-rose-800" },
+            { name: "2P", bg: "bg-blue-600", text: "text-white", border: "border-blue-800" },
+            { name: "3P", bg: "bg-emerald-600", text: "text-white", border: "border-emerald-800" },
+            { name: "4P", bg: "bg-amber-500", text: "text-slate-950", border: "border-amber-700" }
+        ];
+
+        let sugorokuState = {
+            numPlayers: 4,
+            positions: [0, 0, 0, 0],
+            points: [0, 0, 0, 0],
+            finishedOrder: [],
+            turn: 0,
+            isRound2: false,
+            isRolling: false
+        };
+
+        function toggleSugorokuRound() {
+            sugorokuState.isRound2 = !sugorokuState.isRound2;
+            const btn = document.getElementById('sugoroku-round-btn');
+            if (sugorokuState.isRound2) {
+                btn.innerText = "🏆 2周目：ポイント制あり (1位4pt/2位3pt/3位2pt/最後1pt)";
+                btn.className = "bg-amber-400 hover:bg-amber-300 text-slate-950 border border-amber-600 text-xs font-black px-3 py-1.5 rounded-xl";
+            } else {
+                btn.innerText = "🏆 1周目：ポイント制なし";
+                btn.className = "bg-indigo-100 hover:bg-indigo-200 text-indigo-900 border border-indigo-300 text-xs font-black px-3 py-1.5 rounded-xl";
+            }
+            resetSugoroku(true);
+        }
+
+        function resetSugoroku(keepPoints = false) {
+            const sel = document.getElementById('sugoroku-players-select');
+            sugorokuState.numPlayers = sel ? parseInt(sel.value, 10) : 4;
+            sugorokuState.positions = Array(sugorokuState.numPlayers).fill(0);
+            if (!keepPoints) {
+                sugorokuState.points = Array(sugorokuState.numPlayers).fill(0);
+            }
+            sugorokuState.finishedOrder = [];
+            sugorokuState.turn = 0;
+            sugorokuState.isRolling = false;
+
+            document.getElementById('sugoroku-cell-title').innerText = "「サイコロを振る」を押してスタート！";
+            document.getElementById('sugoroku-cell-detail').innerText = "ゴール（32マス目）にぴったりの数で到着するとあがり！オーバーすると戻ります。";
+            renderSugorokuUI();
+        }
+
+        function renderSugorokuUI() {
+            const boardEl = document.getElementById('sugoroku-board');
+            const scoreEl = document.getElementById('sugoroku-scoreboard');
+            const rollBtn = document.getElementById('roll-dice-btn');
+            const rollLabel = document.getElementById('roll-btn-label');
+            if (!boardEl || !scoreEl) return;
+
+            // ボード描画
+            boardEl.innerHTML = '';
+            SUGOROKU_CELLS.forEach((cell) => {
+                const div = document.createElement('div');
+                let baseBg = 'bg-white border-slate-300';
+                if (cell.type === 'start') baseBg = 'bg-blue-100 border-blue-400';
+                else if (cell.type === 'goal') baseBg = 'bg-yellow-200 border-amber-500';
+                else if (cell.type === 'save') baseBg = 'bg-emerald-100/70 border-emerald-400';
+
+                div.className = `${baseBg} border rounded-lg p-1.5 min-h-[58px] flex flex-col justify-between text-[10px] leading-tight shadow-sm`;
+                div.id = `s-cell-${cell.num}`;
+
+                // このマスにいるプレイヤーのコマ
+                let tokensHtml = '<div class="flex flex-wrap gap-0.5 mt-1">';
+                for (let p = 0; p < sugorokuState.numPlayers; p++) {
+                    if (sugorokuState.positions[p] === cell.num) {
+                        const c = PLAYER_COLORS[p];
+                        tokensHtml += `<span class="${c.bg} ${c.text} px-1.5 py-0.2 rounded-full font-black text-[9px] shadow">${c.name}</span>`;
+                    }
+                }
+                tokensHtml += '</div>';
+
+                const labelNum = cell.num === 0 ? 'START' : (cell.num === 32 ? 'GOAL' : cell.num);
+                div.innerHTML = `
+                    <div class="font-black text-slate-700 flex justify-between">
+                        <span>${labelNum}</span>
+                        ${cell.type === 'save' ? '<span>💰</span>' : ''}
+                    </div>
+                    <div class="text-slate-800 font-bold line-clamp-2">${cell.text}</div>
+                    ${tokensHtml}
+                `;
+                boardEl.appendChild(div);
+            });
+
+            // スコアボード描画
+            scoreEl.innerHTML = '';
+            for (let p = 0; p < sugorokuState.numPlayers; p++) {
+                const c = PLAYER_COLORS[p];
+                const isTurn = (sugorokuState.turn === p && sugorokuState.finishedOrder.length < sugorokuState.numPlayers);
+                const rankIdx = sugorokuState.finishedOrder.indexOf(p);
+                const statusTxt = rankIdx !== -1
+                    ? `🏅${rankIdx + 1}位あがり!`
+                    : `${sugorokuState.positions[p]} / 32マス`;
+
+                const item = document.createElement('div');
+                item.className = `p-2 rounded-lg border ${isTurn ? 'border-amber-500 bg-amber-100/70 ring-2 ring-amber-400' : 'border-slate-200 bg-white'} flex items-center justify-between`;
+                item.innerHTML = `
+                    <span class="${c.bg} ${c.text} px-2 py-0.5 rounded font-black">${c.name}</span>
+                    <span class="text-slate-800">${statusTxt}</span>
+                    ${sugorokuState.isRound2 ? `<span class="text-indigo-700 font-black">${sugorokuState.points[p]}pt</span>` : ''}
+                `;
+                scoreEl.appendChild(item);
+            }
+
+            // ボタン状態更新
+            if (sugorokuState.finishedOrder.length >= sugorokuState.numPlayers) {
+                rollBtn.disabled = true;
+                rollLabel.innerText = "🎉 全員ゴール！リセットでもう一度遊べます";
+            } else {
+                rollBtn.disabled = false;
+                rollLabel.innerText = `${PLAYER_COLORS[sugorokuState.turn].name} の番：サイコロを振る！`;
+            }
+        }
+
+        function rollSugorokuDice() {
+            if (sugorokuState.isRolling) return;
+            if (sugorokuState.finishedOrder.length >= sugorokuState.numPlayers) return;
+
+            sugorokuState.isRolling = true;
+            const diceIcon = document.getElementById('dice-icon');
+            diceIcon.classList.add('animate-dice');
+
+            setTimeout(() => {
+                diceIcon.classList.remove('animate-dice');
+                const dice = Math.floor(Math.random() * 6) + 1;
+                const diceFaces = ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
+                diceIcon.innerText = diceFaces[dice - 1];
+
+                const p = sugorokuState.turn;
+                const pName = PLAYER_COLORS[p].name;
+                let currentPos = sugorokuState.positions[p];
+                let targetPos = currentPos + dice;
+                let bounceNote = '';
+
+                // ルール②：あがりはぴったりの値であがること！（32を超えたら戻る）
+                if (targetPos > 32) {
+                    const over = targetPos - 32;
+                    targetPos = 32 - over;
+                    bounceNote = `（※ゴールまでぴったりの値が必要！${over}マス戻りました）`;
+                }
+
+                sugorokuState.positions[p] = targetPos;
+                const cell = SUGOROKU_CELLS[targetPos];
+
+                // 読み上げ表示更新
+                document.getElementById('sugoroku-cell-title').innerText = `【${pName}：サイコロ「${dice}」】 ${targetPos === 32 ? 'GOAL' : targetPos + '番'}：${cell.text}`;
+                document.getElementById('sugoroku-cell-detail').innerText = `${cell.detail} ${bounceNote}`;
+
+                // ゴール判定
+                if (targetPos === 32 && !sugorokuState.finishedOrder.includes(p)) {
+                    sugorokuState.finishedOrder.push(p);
+                    const rank = sugorokuState.finishedOrder.length;
+                    if (sugorokuState.isRound2) {
+                        // 1位4pt, 2位3pt, 3位以降2pt, 最後の人1pt
+                        let earned = 2;
+                        if (rank === 1) earned = 4;
+                        else if (rank === 2) earned = 3;
+                        else if (rank === sugorokuState.numPlayers && sugorokuState.numPlayers >= 3) earned = 1;
+                        sugorokuState.points[p] += earned;
+                    }
+                    if (typeof confetti === 'function') {
+                        confetti({ particleCount: 70, spread: 60, origin: { y: 0.65 } });
+                    }
+                }
+
+                // 次のプレイヤーへターンを進める
+                if (sugorokuState.finishedOrder.length < sugorokuState.numPlayers) {
+                    let nextTurn = (p + 1) % sugorokuState.numPlayers;
+                    while (sugorokuState.finishedOrder.includes(nextTurn)) {
+                        nextTurn = (nextTurn + 1) % sugorokuState.numPlayers;
+                    }
+                    sugorokuState.turn = nextTurn;
+                }
+
+                sugorokuState.isRolling = false;
+                renderSugorokuUI();
+
+                // 該当マスが見えるようにスクロール
+                const targetCellEl = document.getElementById(`s-cell-${targetPos}`);
+                if (targetCellEl) {
+                    targetCellEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }
+            }, 380);
+        }
+
+
+        // ---------- 5. Slide 10: 理解度チェック4択クイズ ----------
+        const QUIZ_DATA = [
+            {
+                question: "【問1】 時間が経過しても電流の向きと大きさが変わらない電気の流れを何といいますか？",
+                options: ["1. 交流（AC）", "2. 直流（DC）", "3. 周波数（Hz）", "4. 待機電力"],
+                answer: 1,
+                explanation: "電池のように、時間が経っても電流の向きと大きさが変わらない電気を「直流（DC）」といいます！",
+                hint: "スライド3の赤い直線グラフ（乾電池の回路）の名前を思い出そう！"
+            },
+            {
+                question: "【問2】 充電してくり返し使うことができる「二次電池（蓄電池）」に当てはまるものはどれでしょう？",
+                options: ["1. マンガン乾電池", "2. アルカリ乾電池", "3. リチウムイオン電池", "4. ボタン型アルカリ電池"],
+                answer: 2,
+                explanation: "リチウムイオン電池やニッケル・水素蓄電池は充電ができる「二次電池」です！（マンガン・アルカリ乾電池は使い切りの一次電池）",
+                hint: "スマートフォンやノートPCなどに入ってくり返し充電できる電池はどれかな？"
+            },
+            {
+                question: "【問3】 日本のコンセント（交流）の周波数について、正しい組み合わせはどれでしょう？",
+                options: [
+                    "1. 東日本は 50Hz、西日本は 60Hz",
+                    "2. 東日本は 60Hz、西日本は 50Hz",
+                    "3. 全国すべて 50Hz で統一されている",
+                    "4. 全国すべて 100Hz で統一されている"
+                ],
+                answer: 0,
+                explanation: "東日本は 50Hz（ヘルツ）、西日本は 60Hz（ヘルツ）です！",
+                hint: "スライド6の日本列島の図で、東（東京側）と西（大阪側）の数字を思い出してみよう！"
+            },
+            {
+                question: "【問4】 地球温暖化を防ぐため、省エネ・低炭素型の製品や行動など「賢い選択」を促す運動を何といいますか？",
+                options: ["1. パワーチャージ", "2. クールチョイス（COOL CHOICE）", "3. ダイレクトカレント", "4. オーバーロード"],
+                answer: 1,
+                explanation: "未来の地球を守るために、一人ひとりが賢い選択をする国民運動が「クールチョイス（COOL CHOICE）」です！",
+                hint: "英語で「涼しい・かっこいい（COOL）＋選択（CHOICE）」という意味の言葉だよ！"
+            }
+        ];
+
+        let currentQuizIdx = 0;
+        let quizScore = 0;
+        let quizChartInstance = null;
+
+        function loadQuizQuestion() {
+            const quiz = QUIZ_DATA[currentQuizIdx];
+            document.getElementById('quiz-progress-text').innerText = `問題 ${currentQuizIdx + 1} / ${QUIZ_DATA.length}`;
+            document.getElementById('quiz-score-live').innerText = `現在のスコア: ${quizScore * 25} 点`;
+            document.getElementById('quiz-question').innerText = quiz.question;
+
+            const optionsBox = document.getElementById('quiz-options');
+            optionsBox.innerHTML = '';
+
+            const explanationEl = document.getElementById('quiz-explanation');
+            explanationEl.className = 'hidden p-4 rounded-xl border-2 text-base font-medium';
+            document.getElementById('quiz-next-btn').classList.add('hidden');
+
+            quiz.options.forEach((optText, optIdx) => {
+                const btn = document.createElement('button');
+                btn.className = 'w-full text-left bg-slate-50 hover:bg-blue-50 active:scale-98 text-slate-900 font-bold p-4 rounded-xl border-2 border-slate-300 hover:border-blue-500 transition flex items-center justify-between group shadow-sm text-base';
+                btn.innerHTML = `<span>${optText}</span><i class="fa-solid fa-chevron-right text-sm text-blue-600 group-hover:translate-x-1 transition-transform"></i>`;
+                btn.onclick = () => answerQuiz(optIdx);
+                optionsBox.appendChild(btn);
+            });
+        }
+
+        function answerQuiz(selectedOptionIdx) {
+            const quiz = QUIZ_DATA[currentQuizIdx];
+            const explanationEl = document.getElementById('quiz-explanation');
+            const optionsBox = document.getElementById('quiz-options');
+
+            const buttons = optionsBox.querySelectorAll('button');
+            buttons.forEach((btn, idx) => {
+                btn.disabled = true;
+                if (idx === quiz.answer) {
+                    btn.classList.add('border-emerald-500', 'bg-emerald-50');
+                }
+            });
+
+            if (selectedOptionIdx === quiz.answer) {
+                quizScore++;
+                explanationEl.innerHTML = `⭕ <strong>大正解！</strong> ${quiz.explanation}`;
+                explanationEl.className = 'p-4 rounded-xl border-2 text-base font-bold bg-emerald-50 border-emerald-400 text-emerald-950 block';
+            } else {
+                explanationEl.innerHTML = `💡 <strong>惜しい！ヒント：</strong> ${quiz.hint}<br><span class="text-sm font-normal mt-1 inline-block">（正解は「${quiz.options[quiz.answer]}」です。${quiz.explanation}）</span>`;
+                explanationEl.className = 'p-4 rounded-xl border-2 text-base font-bold bg-amber-50 border-amber-400 text-amber-950 block';
+            }
+
+            document.getElementById('quiz-score-live').innerText = `現在のスコア: ${quizScore * 25} 点`;
+            document.getElementById('quiz-next-btn').classList.remove('hidden');
+        }
+
+        function nextQuizQuestion() {
+            currentQuizIdx++;
+            if (currentQuizIdx < QUIZ_DATA.length) {
+                loadQuizQuestion();
+            } else {
+                showQuizResult();
+            }
+        }
+
+        function showQuizResult() {
+            document.getElementById('quiz-box').classList.add('hidden');
+            const resultBox = document.getElementById('quiz-result-box');
+            resultBox.classList.remove('hidden');
+
+            const finalScorePercent = (quizScore / QUIZ_DATA.length) * 100;
+            document.getElementById('quiz-final-score').innerText = `${QUIZ_DATA.length} 問中 ${quizScore} 問 正解！ (${finalScorePercent}点)`;
+
+            const msgEl = document.getElementById('quiz-feedback-msg');
+            if (finalScorePercent === 100) {
+                msgEl.innerText = "パーフェクト！電気エネルギーの仕組みとクールチョイスを完璧にマスターしました！";
+            } else if (finalScorePercent >= 50) {
+                msgEl.innerText = "ナイスチャレンジ！解説を振り返ればテストや実生活でもバッチリです！";
+            } else {
+                msgEl.innerText = "最後まで挑戦できましたね！もう一度チャレンジして満点を目指そう！";
+            }
+
+            if (finalScorePercent >= 75 && typeof confetti === 'function') {
+                confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
+            }
+
+            renderResultChart(quizScore, QUIZ_DATA.length - quizScore);
+        }
+
+        function renderResultChart(correctCount, wrongCount) {
+            const ctxChart = document.getElementById('quiz-chart').getContext('2d');
+            if (quizChartInstance) quizChartInstance.destroy();
+
+            quizChartInstance = new Chart(ctxChart, {
+                type: 'doughnut',
+                data: {
+                    labels: ['正解', 'もう一度確認'],
+                    datasets: [{
+                        data: [correctCount, wrongCount],
+                        backgroundColor: ['#10b981', '#cbd5e1'],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            labels: { color: '#0f172a', font: { family: 'Noto Sans JP', weight: 'bold', size: 13 } }
+                        }
+                    }
+                }
+            });
+        }
+
+        function restartQuiz() {
+            currentQuizIdx = 0;
+            quizScore = 0;
+            document.getElementById('quiz-result-box').classList.add('hidden');
+            document.getElementById('quiz-box').classList.remove('hidden');
+            loadQuizQuestion();
+        }
+
+
+        // ---------- 6. Slide 11: セルフチェックリスト ----------
+        function toggleCheckItem(btn) {
+            const icon = btn.querySelector('.check-icon');
+            const isChecked = btn.classList.contains('border-emerald-500');
+            if (isChecked) {
+                btn.classList.remove('border-emerald-500', 'bg-emerald-50', 'text-emerald-950');
+                btn.classList.add('border-slate-300', 'bg-white', 'text-slate-800');
+                icon.className = 'fa-regular fa-square text-2xl text-slate-400 check-icon';
+            } else {
+                btn.classList.remove('border-slate-300', 'bg-white', 'text-slate-800');
+                btn.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-950');
+                icon.className = 'fa-solid fa-square-check text-2xl text-emerald-600 check-icon';
+            }
+        }
+
+
+        // ---------- 初期化処理 ----------
+        window.onload = function() {
+            resetSugoroku();
+            updateSlideUI();
+            loadQuizQuestion();
+        };
+    </script>
+</body>
+</html>
