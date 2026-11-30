@@ -1,0 +1,1 @@
+# setudentoku-rucyoisu
