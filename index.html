@@ -137,8 +137,8 @@
                     <select id="slide-select" aria-label="スライド目次" class="bg-slate-100 border-2 border-slate-300 text-sm md:text-base font-bold rounded-xl px-3 py-2 text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer shadow-sm max-w-[200px] sm:max-w-none">
                         <option value="0">1. タイトル ＆ 今日の流れ</option>
                         <option value="1">2. 【学習目標】今日のめあて</option>
-                        <option value="2">3. 【電気の種類】直流（DC）と交流（AC）</option>
-                        <option value="3">4. 【体験比較】直流・交流波形＆変換ラボ</option>
+                        <option value="2">3. 【基本の仕組み】そもそも電気エネルギーとは？</option>
+                        <option value="3">4. 【電気の種類】直流（DC）と交流（AC）</option>
                         <option value="4">5. 【電源①】電池の種類（一次・二次電池）</option>
                         <option value="5">6. 【電源②】コンセント周波数 ＆ ACアダプター</option>
                         <option value="6">7. 【節電】なぜ節電が必要なの？</option>
@@ -223,7 +223,7 @@
                         </div>
                         <div class="bg-blue-50 border-2 border-blue-400 text-blue-950 p-3.5 rounded-xl flex items-center gap-3">
                             <span class="bg-blue-600 text-white w-7 h-7 rounded-full flex items-center justify-center shrink-0">2</span>
-                            <span>📈 直流・交流リアルタイム波形ラボ</span>
+                            <span>⚡ そもそも電気エネルギーとは？</span>
                         </div>
                         <div class="bg-white p-3.5 rounded-xl border border-slate-200 flex items-center gap-3">
                             <span class="bg-blue-600 text-white w-7 h-7 rounded-full flex items-center justify-center shrink-0">3</span>
@@ -300,11 +300,125 @@
             </div>
         </section>
 
-        <!-- ===== Slide 3: 【電気の種類】直流（DC）と交流（AC）の違い ===== -->
+        <!-- ===== Slide 3: 【基本の仕組み】そもそも電気エネルギーとは？ ===== -->
         <section id="slide-2" class="slide-container hidden">
             <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-md space-y-5">
                 <div class="border-b border-slate-200 pb-3 flex items-center justify-between">
                     <span class="text-blue-600 font-bold tracking-wider text-sm md:text-base">SLIDE 03 / 11</span>
+                    <span class="bg-amber-50 text-amber-800 border border-amber-200 text-xs md:text-sm px-3 py-1 rounded-full font-bold">基本の仕組み・エネルギー変換</span>
+                </div>
+
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <h2 class="text-xl md:text-3xl font-black text-slate-900 flex items-center gap-2">
+                        <i class="fa-solid fa-atom text-amber-500"></i> そもそも「<ruby>電気<rt>でんき</rt></ruby>エネルギー」とは？
+                    </h2>
+                    <span class="text-xs font-bold bg-blue-100 text-blue-900 px-3 py-1 rounded-full border border-blue-300">
+                        目に見えない「電子」の移動パワー
+                    </span>
+                </div>
+
+                <!-- 3つの核心ポイントカード -->
+                <div class="grid md:grid-cols-3 gap-3.5 text-sm">
+                    <div class="bg-blue-50/70 border-2 border-blue-200 rounded-xl p-4 space-y-1.5">
+                        <span class="bg-blue-600 text-white text-xs font-black px-2.5 py-0.5 rounded-full">① 正体は何？</span>
+                        <h3 class="font-black text-slate-900 text-base">小さな粒「<ruby>電子<rt>でんし</rt></ruby>」が動くエネルギー</h3>
+                        <p class="text-xs md:text-sm text-slate-700 leading-relaxed">
+                            電線の中にある目に見えない小さな粒（<strong>電子</strong>）が押し出されて移動することで生まれるエネルギーです。
+                        </p>
+                    </div>
+                    <div class="bg-amber-50/70 border-2 border-amber-200 rounded-xl p-4 space-y-1.5">
+                        <span class="bg-amber-500 text-white text-xs font-black px-2.5 py-0.5 rounded-full">② どうやって作る？</span>
+                        <h3 class="font-black text-slate-900 text-base">いろいろなエネルギーから<ruby>変換<rt>へんかん</rt></ruby>！</h3>
+                        <p class="text-xs md:text-sm text-slate-700 leading-relaxed">
+                            自然界にそのまま「電気」として大量にあるわけではなく、<strong>熱・光・水力・風力</strong>などの力を変換して発電します。
+                        </p>
+                    </div>
+                    <div class="bg-emerald-50/70 border-2 border-emerald-200 rounded-xl p-4 space-y-1.5">
+                        <span class="bg-emerald-600 text-white text-xs font-black px-2.5 py-0.5 rounded-full">③ なぜ便利なの？</span>
+                        <h3 class="font-black text-slate-900 text-base">遠くへ送れ、光・熱・動力に変わる！</h3>
+                        <p class="text-xs md:text-sm text-slate-700 leading-relaxed">
+                            電線で一瞬で遠くまで運べ、家庭で<strong>光（照明）・熱（暖房）・運動（モーター）</strong>へ自由に変えられる万能エネルギーです。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- インタラクティブ体験：エネルギー変換（つくる ➔ 電気 ➔ つかう）シミュレーター -->
+                <div class="bg-slate-900 rounded-2xl p-4 md:p-5 border-2 border-slate-700 space-y-3 text-white shadow-inner">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <span class="bg-amber-400 text-slate-950 text-xs font-black px-2.5 py-1 rounded-lg">⚡ エネルギー変換体験</span>
+                            <span class="font-black text-sm md:text-base">「つくる方法」と「つかう機器」を選んで変換の流れを見よう！</span>
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-12 gap-3 items-center">
+                        <!-- 左：つくる（発電）ボタン -->
+                        <div class="md:col-span-3 space-y-1.5">
+                            <div class="text-xs font-black text-amber-300">① 何からつくる？（発電）</div>
+                            <button type="button" id="gen-btn-thermal" onclick="setEnergyGen('thermal')" class="w-full text-left px-3 py-2 rounded-xl font-black text-xs bg-amber-500 text-slate-950 border-2 border-white shadow transition">
+                                🔥 火力（熱エネルギー）
+                            </button>
+                            <button type="button" id="gen-btn-hydro" onclick="setEnergyGen('hydro')" class="w-full text-left px-3 py-2 rounded-xl font-black text-xs bg-slate-800 hover:bg-slate-700 text-slate-200 border-2 border-transparent transition">
+                                💧 水力・風力（運動エネルギー）
+                            </button>
+                            <button type="button" id="gen-btn-solar" onclick="setEnergyGen('solar')" class="w-full text-left px-3 py-2 rounded-xl font-black text-xs bg-slate-800 hover:bg-slate-700 text-slate-200 border-2 border-transparent transition">
+                                ☀️ 太陽光（光エネルギー）
+                            </button>
+                        </div>
+
+                        <!-- 中央：リアルタイム変換アニメーションSVG -->
+                        <div class="md:col-span-6">
+                            <svg viewBox="0 0 360 155" class="w-full h-36 md:h-40 bg-slate-950 rounded-xl border border-slate-800">
+                                <!-- 接続ライン -->
+                                <line x1="75" y1="68" x2="155" y2="68" stroke="#f59e0b" stroke-width="5" class="animate-flow"/>
+                                <line x1="205" y1="68" x2="285" y2="68" stroke="#38bdf8" stroke-width="5" class="animate-flow"/>
+
+                                <!-- 左ノード：発電元 -->
+                                <rect x="14" y="34" width="76" height="68" rx="12" fill="#1e293b" stroke="#f59e0b" stroke-width="2.5"/>
+                                <text id="energy-gen-icon" x="52" y="64" text-anchor="middle" font-size="22">🔥</text>
+                                <text id="energy-gen-lbl" x="52" y="88" text-anchor="middle" fill="#fde047" font-size="11" font-weight="900">熱エネルギー</text>
+
+                                <!-- 中央ノード：電気エネルギー（電子の移動） -->
+                                <circle cx="180" cy="68" r="34" fill="#1d4ed8" stroke="#60a5fa" stroke-width="3" class="animate-glow"/>
+                                <text x="180" y="63" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="900">⚡電気</text>
+                                <text x="180" y="80" text-anchor="middle" fill="#bae6fd" font-size="10" font-weight="bold">電子の移動</text>
+
+                                <!-- 右ノード：変換先 -->
+                                <rect x="270" y="34" width="76" height="68" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2.5"/>
+                                <text id="energy-use-icon" x="308" y="64" text-anchor="middle" font-size="22">💡</text>
+                                <text id="energy-use-lbl" x="308" y="88" text-anchor="middle" fill="#7dd3fc" font-size="11" font-weight="900">光エネルギー</text>
+
+                                <!-- 下部解説バー -->
+                                <rect x="14" y="114" width="332" height="30" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+                                <text id="energy-flow-summary" x="180" y="133" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="bold">
+                                    燃料を燃やす「熱」 ➔ タービンを回して「電気」 ➔ LEDで「光」に変換！
+                                </text>
+                            </svg>
+                        </div>
+
+                        <!-- 右：つかう（変換先）ボタン -->
+                        <div class="md:col-span-3 space-y-1.5">
+                            <div class="text-xs font-black text-sky-300">② 何に変えてつかう？</div>
+                            <button type="button" id="use-btn-light" onclick="setEnergyUse('light')" class="w-full text-left px-3 py-2 rounded-xl font-black text-xs bg-sky-500 text-slate-950 border-2 border-white shadow transition">
+                                💡 LED照明（光エネルギー）
+                            </button>
+                            <button type="button" id="use-btn-heat" onclick="setEnergyUse('heat')" class="w-full text-left px-3 py-2 rounded-xl font-black text-xs bg-slate-800 hover:bg-slate-700 text-slate-200 border-2 border-transparent transition">
+                                🍳 IH・ドライヤー（熱エネルギー）
+                            </button>
+                            <button type="button" id="use-btn-motion" onclick="setEnergyUse('motion')" class="w-full text-left px-3 py-2 rounded-xl font-black text-xs bg-slate-800 hover:bg-slate-700 text-slate-200 border-2 border-transparent transition">
+                                🌀 扇風機・電車（運動エネルギー）
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Slide 4: 【電気の種類】直流（DC）と交流（AC）の違い ===== -->
+        <section id="slide-3" class="slide-container hidden">
+            <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-md space-y-5">
+                <div class="border-b border-slate-200 pb-3 flex items-center justify-between">
+                    <span class="text-blue-600 font-bold tracking-wider text-sm md:text-base">SLIDE 04 / 11</span>
                     <span class="bg-blue-50 text-blue-700 border border-blue-200 text-xs md:text-sm px-3 py-1 rounded-full font-bold">電気の種類</span>
                 </div>
                 <h2 class="text-2xl md:text-3xl font-black text-slate-900 flex items-center gap-2">
@@ -386,88 +500,6 @@
                             <li>✅ <strong><ruby>電圧<rt>でんあつ</rt></ruby>の変換が簡単</strong>（発電所から大量の電気を送れる）</li>
                             <li>⚠️ そのままでは<ruby>蓄電<rt>ちくでん</rt></ruby>（電気をためること）に不向き</li>
                         </ul>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ===== Slide 4: 【体験比較】直流・交流リアルタイム波形＆変換ラボ ===== -->
-        <section id="slide-3" class="slide-container hidden">
-            <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-md space-y-4">
-                <div class="border-b border-slate-200 pb-3 flex items-center justify-between">
-                    <span class="text-blue-600 font-bold tracking-wider text-sm md:text-base">SLIDE 04 / 11</span>
-                    <span class="bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs md:text-sm px-3 py-1 rounded-full font-bold">体験シミュレーター</span>
-                </div>
-
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                    <h2 class="text-xl md:text-2xl font-black text-slate-900 flex items-center gap-2">
-                        <i class="fa-solid fa-wave-square text-blue-600"></i> <ruby>直流<rt>ちょくりゅう</rt></ruby>・<ruby>交流<rt>こうりゅう</rt></ruby> リアルタイム波形＆変換ラボ
-                    </h2>
-                    <span class="text-xs font-bold bg-blue-50 text-blue-800 px-3 py-1 rounded-lg border border-blue-200">
-                        💡 電源ボタンとスライダーで波形と電気の流れを観察しよう！
-                    </span>
-                </div>
-
-                <div class="grid md:grid-cols-12 gap-4 items-stretch">
-                    <!-- 左：電源切替＆回路アニメーション -->
-                    <div class="md:col-span-5 bg-slate-900 rounded-2xl p-4 flex flex-col justify-between border-2 border-slate-700 text-white space-y-3">
-                        <div class="text-xs font-bold text-slate-300">① 電源の種類をタップして選ぼう：</div>
-                        <div class="grid grid-cols-2 gap-2">
-                            <button type="button" onclick="setWaveMode('dc')" id="mode-dc" class="p-2.5 rounded-xl font-black text-xs bg-rose-600 text-white border-2 border-yellow-300 shadow">
-                                🔋 直流（電池）
-                            </button>
-                            <button type="button" onclick="setWaveMode('ac50')" id="mode-ac50" class="p-2.5 rounded-xl font-black text-xs bg-slate-700 text-slate-200 border-2 border-transparent">
-                                🔌 交流 50Hz（東日本）
-                            </button>
-                            <button type="button" onclick="setWaveMode('ac60')" id="mode-ac60" class="p-2.5 rounded-xl font-black text-xs bg-slate-700 text-slate-200 border-2 border-transparent">
-                                🔌 交流 60Hz（西日本）
-                            </button>
-                            <button type="button" onclick="setWaveMode('adapter')" id="mode-adapter" class="p-2.5 rounded-xl font-black text-xs bg-slate-700 text-slate-200 border-2 border-transparent">
-                                📱 ACアダプター変換
-                            </button>
-                        </div>
-
-                        <!-- 回路動作SVG -->
-                        <svg viewBox="0 0 300 115" class="w-full h-28 bg-slate-800 rounded-xl border border-slate-600">
-                            <rect x="20" y="34" width="66" height="48" rx="8" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
-                            <text id="lab-source-text" x="53" y="62" text-anchor="middle" fill="#fda4af" font-size="12" font-weight="900">乾電池(DC)</text>
-
-                            <line id="lab-wire-1" x1="86" y1="58" x2="145" y2="58" stroke="#f43f5e" stroke-width="4" class="animate-flow"/>
-
-                            <!-- 中央変換器（ACアダプター時のみ強調） -->
-                            <rect id="lab-adapter-box" x="125" y="36" width="54" height="44" rx="6" fill="#334155" stroke="#64748b" stroke-width="2"/>
-                            <text id="lab-adapter-label" x="152" y="62" text-anchor="middle" fill="#cbd5e1" font-size="10" font-weight="bold">直結</text>
-
-                            <line id="lab-wire-2" x1="179" y1="58" x2="225" y2="58" stroke="#f43f5e" stroke-width="4" class="animate-flow"/>
-
-                            <!-- 負荷（スマホ・家電） -->
-                            <rect x="225" y="30" width="56" height="56" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
-                            <text id="lab-load-text" x="253" y="62" text-anchor="middle" fill="#7dd3fc" font-size="11" font-weight="900">豆電球</text>
-                        </svg>
-
-                        <div id="lab-wave-desc" class="bg-slate-800 border border-slate-600 rounded-xl p-3 text-xs text-amber-200 font-bold leading-relaxed">
-                            🔋 直流（DC）：＋から－へ常に一定の大きさで電気が流れています。
-                        </div>
-                    </div>
-
-                    <!-- 右：スライダー調整＆リアルタイムChart.js波形グラフ -->
-                    <div class="md:col-span-7 bg-slate-50 p-4 rounded-2xl border border-slate-300 flex flex-col justify-between space-y-3">
-                        <div class="flex items-center justify-between">
-                            <span class="text-xs md:text-sm font-black text-slate-800">📊 電圧（V）と時間のリアルタイム波形グラフ</span>
-                            <span id="wave-badge" class="text-xs font-black bg-rose-100 text-rose-800 px-2.5 py-0.5 rounded-full">直流：一定波形</span>
-                        </div>
-
-                        <div class="h-44 bg-white p-2 rounded-xl border border-slate-200 relative">
-                            <canvas id="wave-live-chart"></canvas>
-                        </div>
-
-                        <div class="bg-white p-3 rounded-xl border border-slate-200 space-y-1">
-                            <div class="flex justify-between text-xs md:text-sm font-black text-slate-800">
-                                <span>② 電圧の大きさ（スライダーで調整）：</span>
-                                <span id="voltage-slider-val" class="text-blue-600">5 V</span>
-                            </div>
-                            <input type="range" id="voltage-slider" min="1" max="10" value="5" class="w-full bg-slate-200 rounded-lg appearance-none cursor-pointer">
-                        </div>
                     </div>
                 </div>
             </div>
@@ -1008,10 +1040,7 @@
             document.getElementById('prev-btn').disabled = (currentSlide === 0);
             document.getElementById('next-btn').disabled = (currentSlide === totalSlides - 1);
 
-            if (currentSlide === 3 && !waveChartInstance) {
-                initWaveChart();
-                updateWaveLab();
-            }
+
             if (currentSlide === 6 && !savingBarChartInstance) {
                 initSavingBarChart();
             }
@@ -1053,175 +1082,55 @@
         });
 
 
-        // ---------- 2. Slide 4: 直流・交流 リアルタイム波形＆変換ラボ ----------
-        let waveMode = 'dc';
-        let waveChartInstance = null;
+        // ---------- 2. Slide 3: 電気エネルギー変換シミュレーター ----------
+        let currentGenType = 'thermal';
+        let currentUseType = 'light';
 
-        function initWaveChart() {
-            const ctx = document.getElementById('wave-live-chart');
-            if (!ctx) return;
-            const labels = Array.from({ length: 41 }, (_, i) => `${(i * 2.5).toFixed(0)}ms`);
+        const GEN_DATA = {
+            thermal: { icon: '🔥', label: '熱エネルギー', desc: '燃料を燃やす「熱」で蒸気をつくり発電' },
+            hydro:   { icon: '💧', label: '運動エネルギー', desc: '水や風の流れで水車・風車を回して発電' },
+            solar:   { icon: '☀️', label: '光エネルギー', desc: '太陽の「光」を太陽電池で直接電気に変換' }
+        };
 
-            waveChartInstance = new Chart(ctx.getContext('2d'), {
-                type: 'line',
-                data: {
-                    labels: labels,
-                    datasets: [
-                        {
-                            label: '出力電圧 (V)',
-                            data: Array(41).fill(5),
-                            borderColor: '#e11d48',
-                            backgroundColor: 'rgba(225, 29, 72, 0.12)',
-                            borderWidth: 3.5,
-                            pointRadius: 0,
-                            tension: 0.35,
-                            fill: true
-                        },
-                        {
-                            label: '変換前の交流 (AC)',
-                            data: [],
-                            borderColor: '#94a3b8',
-                            borderDash: [5, 5],
-                            borderWidth: 2,
-                            pointRadius: 0,
-                            tension: 0.35,
-                            hidden: true
-                        }
-                    ]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    animation: { duration: 150 },
-                    plugins: {
-                        legend: {
-                            display: true,
-                            labels: { font: { family: 'Noto Sans JP', size: 11, weight: 'bold' } }
-                        }
-                    },
-                    scales: {
-                        y: {
-                            min: -12,
-                            max: 12,
-                            grid: { color: (c) => c.tick.value === 0 ? '#0f172a' : '#e2e8f0' },
-                            ticks: { font: { size: 11, weight: 'bold' } }
-                        },
-                        x: {
-                            ticks: { maxTicksLimit: 6, font: { size: 10 } }
-                        }
-                    }
-                }
-            });
-        }
+        const USE_DATA = {
+            light:  { icon: '💡', label: '光エネルギー', desc: 'LEDや照明を明るく光らせる！' },
+            heat:   { icon: '🍳', label: '熱エネルギー', desc: 'IH調理器やドライヤーで温める！' },
+            motion: { icon: '🌀', label: '運動エネルギー', desc: 'モーターを回して扇風機や電車を動かす！' }
+        };
 
-        function setWaveMode(mode) {
-            waveMode = mode;
-            const modes = ['dc', 'ac50', 'ac60', 'adapter'];
-            modes.forEach(m => {
-                const btn = document.getElementById(`mode-${m}`);
+        function setEnergyGen(type) {
+            currentGenType = type;
+            ['thermal', 'hydro', 'solar'].forEach(t => {
+                const btn = document.getElementById(`gen-btn-${t}`);
                 if (!btn) return;
-                if (m === mode) {
-                    btn.className = 'p-2.5 rounded-xl font-black text-xs bg-blue-600 text-white border-2 border-yellow-300 shadow';
-                } else {
-                    btn.className = 'p-2.5 rounded-xl font-black text-xs bg-slate-700 text-slate-200 border-2 border-transparent';
-                }
+                btn.className = (t === type)
+                    ? 'w-full text-left px-3 py-2 rounded-xl font-black text-xs bg-amber-500 text-slate-950 border-2 border-white shadow transition'
+                    : 'w-full text-left px-3 py-2 rounded-xl font-black text-xs bg-slate-800 hover:bg-slate-700 text-slate-200 border-2 border-transparent transition';
             });
-            updateWaveLab();
+            renderEnergyConversion();
         }
 
-        function updateWaveLab() {
-            const volt = parseInt(document.getElementById('voltage-slider').value, 10);
-            document.getElementById('voltage-slider-val').innerText = `${volt} V`;
-
-            const srcText = document.getElementById('lab-source-text');
-            const wire1 = document.getElementById('lab-wire-1');
-            const adapterBox = document.getElementById('lab-adapter-box');
-            const adapterLabel = document.getElementById('lab-adapter-label');
-            const wire2 = document.getElementById('lab-wire-2');
-            const loadText = document.getElementById('lab-load-text');
-            const desc = document.getElementById('lab-wave-desc');
-            const badge = document.getElementById('wave-badge');
-
-            let mainData = [];
-            let subData = [];
-
-            for (let i = 0; i <= 40; i++) {
-                const t = i / 40; // 0 〜 0.1秒相当
-                if (waveMode === 'dc') {
-                    mainData.push(volt);
-                } else if (waveMode === 'ac50') {
-                    mainData.push(Number((volt * Math.sin(2 * Math.PI * 5 * t)).toFixed(2)));
-                } else if (waveMode === 'ac60') {
-                    mainData.push(Number((volt * Math.sin(2 * Math.PI * 6 * t)).toFixed(2)));
-                } else if (waveMode === 'adapter') {
-                    subData.push(Number((volt * Math.sin(2 * Math.PI * 5 * t)).toFixed(2)));
-                    mainData.push(Number((volt * 0.6).toFixed(2)));
-                }
-            }
-
-            if (waveMode === 'dc') {
-                srcText.textContent = '乾電池(DC)';
-                wire1.setAttribute('stroke', '#f43f5e');
-                wire1.setAttribute('class', 'animate-flow');
-                adapterBox.setAttribute('fill', '#334155');
-                adapterLabel.textContent = '直結';
-                wire2.setAttribute('stroke', '#f43f5e');
-                wire2.setAttribute('class', 'animate-flow');
-                loadText.textContent = '豆電球';
-                badge.innerText = '直流（DC）：一定波形';
-                badge.className = 'text-xs font-black bg-rose-100 text-rose-800 px-2.5 py-0.5 rounded-full';
-                desc.innerText = `🔋 直流（DC）：常に +${volt}V で一定！向きも大きさも変わりません。`;
-            } else if (waveMode === 'ac50') {
-                srcText.textContent = '東日本50Hz';
-                wire1.setAttribute('stroke', '#38bdf8');
-                wire1.setAttribute('class', 'animate-flow-ac');
-                adapterBox.setAttribute('fill', '#334155');
-                adapterLabel.textContent = '直結';
-                wire2.setAttribute('stroke', '#38bdf8');
-                wire2.setAttribute('class', 'animate-flow-ac');
-                loadText.textContent = '扇風機';
-                badge.innerText = '交流 50Hz（東日本）';
-                badge.className = 'text-xs font-black bg-sky-100 text-sky-800 px-2.5 py-0.5 rounded-full';
-                desc.innerText = `🔌 交流 50Hz：1秒間に50回、＋${volt}V と －${volt}V の間を周期的に入れ替わります。`;
-            } else if (waveMode === 'ac60') {
-                srcText.textContent = '西日本60Hz';
-                wire1.setAttribute('stroke', '#eab308');
-                wire1.setAttribute('class', 'animate-flow-ac');
-                adapterBox.setAttribute('fill', '#334155');
-                adapterLabel.textContent = '直結';
-                wire2.setAttribute('stroke', '#eab308');
-                wire2.setAttribute('class', 'animate-flow-ac');
-                loadText.textContent = '扇風機';
-                badge.innerText = '交流 60Hz（西日本）';
-                badge.className = 'text-xs font-black bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full';
-                desc.innerText = `🔌 交流 60Hz：1秒間に60回入れ替わります（50Hzよりも波の数が少し多くなります）。`;
-            } else if (waveMode === 'adapter') {
-                srcText.textContent = 'コンセント';
-                wire1.setAttribute('stroke', '#38bdf8');
-                wire1.setAttribute('class', 'animate-flow-ac');
-                adapterBox.setAttribute('fill', '#10b981');
-                adapterLabel.textContent = 'AC→DC';
-                wire2.setAttribute('stroke', '#f43f5e');
-                wire2.setAttribute('class', 'animate-flow');
-                loadText.textContent = 'スマホ充電';
-                badge.innerText = 'ACアダプター（交流→直流変換）';
-                badge.className = 'text-xs font-black bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full';
-                desc.innerText = '📱 ACアダプター：点線の波打つ「交流」を、赤色のまっすぐな「直流」に変換してスマホを充電！';
-            }
-
-            if (waveChartInstance) {
-                waveChartInstance.data.datasets[0].data = mainData;
-                waveChartInstance.data.datasets[0].borderColor = (waveMode === 'dc' || waveMode === 'adapter') ? '#e11d48' : '#2563eb';
-                waveChartInstance.data.datasets[0].backgroundColor = (waveMode === 'dc' || waveMode === 'adapter') ? 'rgba(225, 29, 72, 0.12)' : 'rgba(37, 99, 235, 0.12)';
-                waveChartInstance.data.datasets[1].data = subData;
-                waveChartInstance.data.datasets[1].hidden = (waveMode !== 'adapter');
-                waveChartInstance.update();
-            }
+        function setEnergyUse(type) {
+            currentUseType = type;
+            ['light', 'heat', 'motion'].forEach(t => {
+                const btn = document.getElementById(`use-btn-${t}`);
+                if (!btn) return;
+                btn.className = (t === type)
+                    ? 'w-full text-left px-3 py-2 rounded-xl font-black text-xs bg-sky-500 text-slate-950 border-2 border-white shadow transition'
+                    : 'w-full text-left px-3 py-2 rounded-xl font-black text-xs bg-slate-800 hover:bg-slate-700 text-slate-200 border-2 border-transparent transition';
+            });
+            renderEnergyConversion();
         }
 
-        const vSlider = document.getElementById('voltage-slider');
-        if (vSlider) vSlider.addEventListener('input', updateWaveLab);
-
+        function renderEnergyConversion() {
+            const g = GEN_DATA[currentGenType];
+            const u = USE_DATA[currentUseType];
+            document.getElementById('energy-gen-icon').textContent = g.icon;
+            document.getElementById('energy-gen-lbl').textContent = g.label;
+            document.getElementById('energy-use-icon').textContent = u.icon;
+            document.getElementById('energy-use-lbl').textContent = u.label;
+            document.getElementById('energy-flow-summary').textContent = `${g.desc} ➔ ⚡電気 ➔ ${u.desc}`;
+        }
 
         // ---------- 3. Slide 7: 節電効果比較グラフ (Chart.js) ----------
         let savingBarChartInstance = null;
@@ -1502,7 +1411,7 @@
                 options: ["1. 交流（AC）", "2. 直流（DC）", "3. 周波数（Hz）", "4. 待機電力"],
                 answer: 1,
                 explanation: "電池のように、時間が経っても電流の向きと大きさが変わらない電気を「直流（DC）」といいます！",
-                hint: "スライド3の赤い直線グラフ（乾電池の回路）の名前を思い出そう！"
+                hint: "スライド4の赤い直線グラフ（乾電池の回路）の名前を思い出そう！"
             },
             {
                 question: "【問2】 充電してくり返し使うことができる「二次電池（蓄電池）」に当てはまるものはどれでしょう？",
